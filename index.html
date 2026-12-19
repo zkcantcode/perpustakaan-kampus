@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Perpustakaan Kampus — Sistem Peminjaman Buku | Kelompok 04</title>
+    <meta
+      name="description"
+      content="Presentasi proyek Perpustakaan Kampus, program Python untuk mencari, meminjam, dan mengembalikan buku, oleh Kelompok 04."
+    />
+    <meta name="author" content="Kelompok 04" />
+    <meta name="theme-color" content="#0b0c0e" />
+    <link id="favicon" rel="icon" type="image/webp" href="/icon-light.webp" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:title" content="Perpustakaan Kampus — Sistem Peminjaman Buku | Kelompok 04" />
+    <meta
+      property="og:description"
+      content="Presentasi proyek Perpustakaan Kampus, program Python untuk mencari, meminjam, dan mengembalikan buku, oleh Kelompok 04."
+    />
+    <meta property="og:image" content="/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script>
+      // Tema awal: pilihan tersimpan bila ada, jika tidak mengikuti sistem.
+      // Storage dibaca dengan try/catch dan tidak boleh menghalangi render.
+      (function () {
+        try {
+          var stored = null;
+          try {
+            stored = window.localStorage.getItem("perpustakaan-theme");
+          } catch (storageError) {
+            stored = null;
+          }
+          var dark;
+          if (stored === "dark" || stored === "light") {
+            dark = stored === "dark";
+          } else {
+            dark =
+              window.matchMedia &&
+              window.matchMedia("(prefers-color-scheme: dark)").matches;
+          }
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+          var themeMeta = document.querySelector('meta[name="theme-color"]');
+          if (themeMeta) themeMeta.setAttribute("content", dark ? "#0b0c0e" : "#f1f1ec");
+          var favicon = document.getElementById("favicon");
+          if (favicon) favicon.href = dark ? "/icon-dark.webp" : "/icon-light.webp";
+        } catch (error) {
+          document.documentElement.dataset.theme = "light";
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

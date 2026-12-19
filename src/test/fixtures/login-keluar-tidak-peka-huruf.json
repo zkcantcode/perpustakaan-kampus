@@ -1,0 +1,12 @@
+{
+  "name": "login-keluar-tidak-peka-huruf",
+  "description": "Kata keluar tidak peka huruf besar/kecil.",
+  "inputs": [
+    "Keluar"
+  ],
+  "lines": [
+    "",
+    "===== PERPUSTAKAAN KAMPUS =====",
+    "Program ditutup."
+  ]
+}

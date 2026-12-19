@@ -1,0 +1,25 @@
+{
+  "name": "login-id-kartu-huruf-kecil",
+  "description": "ID kartu tidak peka huruf besar/kecil.",
+  "inputs": [
+    "kartu001",
+    "0",
+    "keluar"
+  ],
+  "lines": [
+    "",
+    "===== PERPUSTAKAAN KAMPUS =====",
+    "Selamat datang, Naja",
+    "",
+    "--- MENU ---",
+    "1. Cari buku",
+    "2. Pinjam buku",
+    "3. Pinjaman saya",
+    "4. Kembalikan buku",
+    "0. Logout",
+    "Sampai jumpa!",
+    "",
+    "===== PERPUSTAKAAN KAMPUS =====",
+    "Program ditutup."
+  ]
+}

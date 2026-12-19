@@ -1,0 +1,169 @@
+/*
+ * Design tokens: Swiss / International Typographic Style + technical grid.
+ * Monokrom (bg, ink, muted, line) + satu aksen. Dark adalah default;
+ * light digambar ulang dari token yang sama. Permukaan kode/terminal
+ * selalu gelap di kedua tema.
+ */
+
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0b0c0e;
+  --ink: #ecece6;
+  --muted: #9b9da6;
+  --line: #2a2c32;
+  --accent: #6fe3ff;
+  --on-accent: #06090b;
+  --header-bg: rgba(11, 12, 14, 0.9);
+  --btt-bg: color-mix(in srgb, var(--bg) 80%, transparent);
+  --btt-bg-fallback: color-mix(in srgb, var(--bg) 96%, transparent);
+  --btt-border: color-mix(in srgb, var(--ink) 78%, transparent);
+  --menu-bg: color-mix(in srgb, var(--surface) 78%, transparent);
+  --menu-bg-fallback: color-mix(in srgb, var(--surface) 95%, transparent);
+  --menu-border: color-mix(in srgb, var(--line-strong) 72%, transparent);
+  --menu-divider: color-mix(in srgb, var(--line) 65%, transparent);
+  --menu-shadow: 0 18px 40px -12px color-mix(in srgb, var(--on-accent) 65%, transparent);
+  --menu-scrim: color-mix(in srgb, var(--bg) 20%, transparent);
+
+  /* Turunan untuk komponen yang sudah ada. */
+  --surface: #101114;
+  --raised: var(--surface);
+  --ink-muted: var(--muted);
+  --primary: var(--accent);
+  --on-primary: var(--on-accent);
+  --link: var(--accent);
+  --signal: var(--accent);
+  --line-strong: #3d4048;
+  --selection: var(--accent);
+  --selection-ink: var(--on-accent);
+  --focus: var(--accent);
+  --muted-on-ink: #575963;
+
+  /* Terminal dan kode: gelap permanen di kedua tema. */
+  --editor-bg: #0b0c0e;
+  --editor-panel: #14161a;
+  --editor-ink: #ecece6;
+  --editor-muted: #9b9da6;
+  --editor-prompt: #c9cbd2;
+  --editor-input: #6fe3ff;
+  --editor-signal: #6fe3ff;
+  --editor-rule: rgba(236, 236, 230, 0.14);
+  --editor-border: rgba(236, 236, 230, 0.22);
+  --code-bg: #0d0f12;
+  --code-panel: #15181d;
+  --code-ink: #ecece6;
+  --code-muted: #9b9da6;
+  --code-input: #6fe3ff;
+  --code-rule: rgba(236, 236, 230, 0.14);
+  --code-border: rgba(236, 236, 230, 0.22);
+
+  --card-rule: rgba(236, 236, 230, 0.16);
+
+  --closing-bg: var(--ink);
+  --closing-ink: var(--bg);
+  --closing-muted: var(--muted-on-ink);
+  --closing-link: var(--accent);
+  --closing-accent: #6fe3ff;
+  --ticker-bg: #0b0c0e;
+}
+
+/*
+ * Skala tipografi heading, lebar Archivo, label, dan jarak section —
+ * sumber kebenaran tunggal. Judul memakai dua baris; ukuran tablet/
+ * desktop dihitung dari lebar kontainer (cqi) dan `--chars` per judul.
+ */
+:root {
+  --font-display-stretch: 100%;
+  --font-sub-stretch: 102%;
+  --font-ui-stretch: 96%;
+
+  --title-max: 2.5rem;
+  --hero-title-max: 3rem;
+  --title-mobile-size: clamp(1.9rem, 1.5rem + 1.9vw, 2.25rem);
+  --hero-title-mobile-size: clamp(2rem, 1.55rem + 2.1vw, 2.6rem);
+
+  --section-pad-top: clamp(2rem, 1.25rem + 2vw, 3rem);
+  --eyebrow-size: 0.75rem;
+
+  --header-height: 56px;
+  --menu-blur: 16px;
+  --menu-saturate: 1.4;
+  --menu-duration-open: 260ms;
+  --menu-duration-close: 180ms;
+  --menu-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --menu-ease-close: cubic-bezier(0.4, 0, 1, 1);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --eyebrow-size: 0.8125rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --eyebrow-size: 0.875rem;
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --bg: #f1f1ec;
+  --ink: #0d0e11;
+  --muted: #575963;
+  --line: #c4c4bb;
+  --accent: #0b4fe0;
+  --on-accent: #ffffff;
+  --header-bg: rgba(241, 241, 236, 0.92);
+  --btt-bg: color-mix(in srgb, var(--bg) 82%, transparent);
+  --btt-bg-fallback: color-mix(in srgb, var(--bg) 96%, transparent);
+  --btt-border: color-mix(in srgb, var(--ink) 78%, transparent);
+  --menu-bg: color-mix(in srgb, var(--surface) 82%, transparent);
+  --menu-bg-fallback: color-mix(in srgb, var(--surface) 96%, transparent);
+  --menu-border: color-mix(in srgb, var(--line-strong) 65%, transparent);
+  --menu-divider: color-mix(in srgb, var(--line) 55%, transparent);
+  --menu-shadow: 0 18px 36px -14px color-mix(in srgb, var(--ink) 16%, transparent);
+  --menu-scrim: color-mix(in srgb, var(--ink) 14%, transparent);
+
+  --surface: #f7f7f2;
+  --raised: var(--surface);
+  --ink-muted: var(--muted);
+  --primary: var(--accent);
+  --on-primary: var(--on-accent);
+  --link: var(--accent);
+  --signal: var(--accent);
+  --line-strong: #9a9a90;
+  --selection: var(--accent);
+  --selection-ink: var(--on-accent);
+  --focus: var(--accent);
+  --muted-on-ink: #9b9da6;
+
+  /* Terminal dan kode: gelap permanen di kedua tema. */
+  --editor-bg: #0b0c0e;
+  --editor-panel: #14161a;
+  --editor-ink: #ecece6;
+  --editor-muted: #9b9da6;
+  --editor-prompt: #c9cbd2;
+  --editor-input: #6fe3ff;
+  --editor-signal: #6fe3ff;
+  --editor-rule: rgba(236, 236, 230, 0.14);
+  --editor-border: rgba(236, 236, 230, 0.22);
+  --code-bg: #0d0f12;
+  --code-panel: #15181d;
+  --code-ink: #ecece6;
+  --code-muted: #9b9da6;
+  --code-input: #6fe3ff;
+  --code-rule: rgba(236, 236, 230, 0.14);
+  --code-border: rgba(236, 236, 230, 0.22);
+
+  --card-rule: rgba(236, 236, 230, 0.16);
+
+  --closing-bg: var(--ink);
+  --closing-ink: var(--bg);
+  --closing-muted: var(--muted-on-ink);
+  --closing-link: var(--accent);
+  --closing-accent: #0b4fe0;
+  --ticker-bg: #f1f1ec;
+}

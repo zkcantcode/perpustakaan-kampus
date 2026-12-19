@@ -1,0 +1,16 @@
+{
+  "name": "login-gagal",
+  "description": "Akun tidak ditemukan, lalu keluar.",
+  "inputs": [
+    "Tidak Ada",
+    "keluar"
+  ],
+  "lines": [
+    "",
+    "===== PERPUSTAKAAN KAMPUS =====",
+    "Akun tidak ditemukan. Ketik 'daftar' untuk membuat akun baru.",
+    "",
+    "===== PERPUSTAKAAN KAMPUS =====",
+    "Program ditutup."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "daftar-nama-kosong",
+  "description": "Nama lengkap atau panggilan kosong ditolak.",
+  "inputs": [
+    "daftar",
+    "",
+    "Budi",
+    "daftar",
+    "Sari",
+    "",
+    "keluar"
+  ],
+  "lines": [
+    "",
+    "===== PERPUSTAKAAN KAMPUS =====",
+    "Nama lengkap dan nama panggilan tidak boleh kosong!",
+    "",
+    "===== PERPUSTAKAAN KAMPUS =====",
+    "Nama lengkap dan nama panggilan tidak boleh kosong!",
+    "",
+    "===== PERPUSTAKAAN KAMPUS =====",
+    "Program ditutup."
+  ]
+}

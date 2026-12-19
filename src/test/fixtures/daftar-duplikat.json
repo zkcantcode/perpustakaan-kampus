@@ -1,0 +1,30 @@
+{
+  "name": "daftar-duplikat",
+  "description": "Nama yang sudah ada atau sama dengan ID kartu ditolak.",
+  "inputs": [
+    "daftar",
+    "Naja Syakira",
+    "Budi",
+    "daftar",
+    "Budi",
+    "kartu001",
+    "daftar",
+    "Budi",
+    "naja",
+    "keluar"
+  ],
+  "lines": [
+    "",
+    "===== PERPUSTAKAAN KAMPUS =====",
+    "Nama lengkap atau nama panggilan sudah terdaftar.",
+    "",
+    "===== PERPUSTAKAAN KAMPUS =====",
+    "Nama lengkap atau nama panggilan sudah terdaftar.",
+    "",
+    "===== PERPUSTAKAAN KAMPUS =====",
+    "Nama lengkap atau nama panggilan sudah terdaftar.",
+    "",
+    "===== PERPUSTAKAAN KAMPUS =====",
+    "Program ditutup."
+  ]
+}

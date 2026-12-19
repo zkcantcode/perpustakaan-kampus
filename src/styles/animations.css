@@ -1,0 +1,335 @@
+/*
+ * Motion Swiss: presisi dan singkat.
+ * Reveal hero dari masker, reveal scroll sekali, transisi dialog/tab/stepper.
+ * Semua animasi dimatikan pada prefers-reduced-motion.
+ */
+
+/* ---------- Reveal scroll (IntersectionObserver di App) ---------- */
+
+.reveal-armed {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.reveal-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 380ms ease,
+    transform 380ms ease;
+}
+
+/* ---------- Hero: baris naik dari masker ---------- */
+
+@keyframes hero-line-in {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.hero-line-inner {
+  animation: hero-line-in 750ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-title .hero-line-mask:nth-child(2) .hero-line-inner {
+  animation-delay: 90ms;
+}
+
+/* ---------- Pergantian konten ---------- */
+
+@keyframes tab-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-tab {
+  animation: tab-in 180ms ease both;
+}
+
+@keyframes dropdown-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.viewer-mobile-file-list {
+  animation: dropdown-in 180ms ease both;
+}
+
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-step {
+  animation: step-in 220ms ease both;
+}
+
+/* ---------- Toggle tema berputar singkat ---------- */
+
+@keyframes icon-spin-in {
+  from {
+    opacity: 0.3;
+    transform: rotate(-80deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(0deg);
+  }
+}
+
+.theme-toggle__icon {
+  display: inline-flex;
+  animation: icon-spin-in 300ms ease both;
+}
+
+/* ---------- Dialog ---------- */
+
+@keyframes dialog-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dialog-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.dialog-overlay[data-state="open"] {
+  animation: dialog-overlay-in 200ms ease both;
+}
+
+.dialog-overlay[data-state="open"] .dialog-panel {
+  animation: dialog-panel-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ---------- Live Preview ---------- */
+
+@keyframes stock-highlight {
+  0% {
+    background-color: rgba(111, 227, 255, 0.3);
+  }
+  62% {
+    background-color: rgba(111, 227, 255, 0.2);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.data-stock--changed {
+  animation: stock-highlight 650ms ease-out;
+}
+
+@keyframes exchange-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.terminal-log .terminal-exchange:last-child {
+  animation: exchange-in 200ms ease both;
+}
+
+@keyframes chip-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.quick-chip {
+  animation: chip-in 160ms ease-out both;
+}
+
+/* ---------- Transkrip showcase ---------- */
+
+@keyframes showcase-line-in {
+  from {
+    opacity: 0;
+    transform: translateX(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.showcase-terminal--replaying .showcase-line {
+  animation: showcase-line-in 220ms ease both;
+  animation-delay: calc(var(--line-index, 0) * 45ms);
+}
+
+@keyframes replay-spin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.showcase-terminal--replaying .showcase-replay svg {
+  animation: replay-spin 900ms linear infinite;
+}
+
+/* ---------- Ripple kursor & sentuhan ---------- */
+
+/* ---------- Cell ticker ---------- */
+
+@keyframes ticker-in {
+  from {
+    opacity: 0;
+    translate: 0 100%;
+  }
+}
+
+/* ---------- Ripple kursor & sentuhan ---------- */
+
+@keyframes cursor-ripple {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.45);
+  }
+  55% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(var(--ripple-scale, 3));
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor-layer {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-armed {
+    opacity: 1;
+    transform: none;
+  }
+
+  .reveal-in {
+    transition: none;
+  }
+
+  .hero-line-inner,
+  .ticker-cell,
+  .animate-tab,
+  .viewer-mobile-file-list,
+  .animate-step,
+  .theme-toggle__icon,
+  .quick-chip,
+  .showcase-terminal--replaying .showcase-line,
+  .terminal-log .terminal-exchange:last-child,
+  .showcase-terminal--replaying .showcase-replay svg {
+    animation: none;
+    transform: none;
+  }
+
+  .mobile-nav-panel,
+  .mobile-nav-panel[data-state="open"],
+  .mobile-nav-link,
+  .mobile-nav-panel[data-state="open"] .mobile-nav-link,
+  .menu-toggle__icon,
+  .menu-toggle[aria-expanded="true"] .menu-toggle__icon--menu,
+  .menu-toggle[aria-expanded="true"] .menu-toggle__icon--close {
+    transform: none;
+    transition-delay: 0ms;
+  }
+
+  .data-stock--changed {
+    animation: none;
+    background-color: transparent;
+  }
+
+  .dialog-overlay[data-state="open"],
+  .dialog-overlay[data-state="open"] .dialog-panel {
+    animation: none;
+  }
+
+  .dialog-panel,
+  .dialog-overlay,
+  .dialog-overlay[data-state="closed"],
+  .dialog-overlay[data-state="closed"] .dialog-panel,
+  .accordion__wrap {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .btn,
+  .btn:hover,
+  .btn:active,
+  .icon-btn:active,
+  .theme-toggle:active,
+  .quick-chip:active,
+  .showcase-replay:active,
+  .terminal-send:active,
+  .terminal-reset:active,
+  .flow-mobile-jump:active,
+  .rule-item:hover,
+  .member-card:hover,
+  .code-block:hover,
+  .back-to-top:active,
+  .btn svg,
+  .btn:hover svg {
+    transform: none !important;
+  }
+
+  .btn,
+  .icon-btn,
+  .theme-toggle,
+  .quick-chip,
+  .showcase-replay,
+  .terminal-send,
+  .terminal-reset,
+  .flow-mobile-jump,
+  .rule-item,
+  .member-card,
+  .code-block,
+  .back-to-top,
+  .nav-link::after,
+  .dialog-tabs__thumb,
+  .live-tabs__thumb {
+    transition: none !important;
+  }
+}

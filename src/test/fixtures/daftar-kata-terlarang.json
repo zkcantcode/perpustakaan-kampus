@@ -1,0 +1,34 @@
+{
+  "name": "daftar-kata-terlarang",
+  "description": "Kata terlarang dicocokkan penuh; 'Admin Budi' tetap boleh.",
+  "inputs": [
+    "daftar",
+    "admin",
+    "Budi",
+    "daftar",
+    "Admin Budi",
+    "Budi",
+    "0",
+    "keluar"
+  ],
+  "lines": [
+    "",
+    "===== PERPUSTAKAAN KAMPUS =====",
+    "Nama itu tidak boleh dipakai.",
+    "",
+    "===== PERPUSTAKAAN KAMPUS =====",
+    "Akun berhasil dibuat! ID Kartu kamu: KARTU006",
+    "Selamat datang, Budi",
+    "",
+    "--- MENU ---",
+    "1. Cari buku",
+    "2. Pinjam buku",
+    "3. Pinjaman saya",
+    "4. Kembalikan buku",
+    "0. Logout",
+    "Sampai jumpa!",
+    "",
+    "===== PERPUSTAKAAN KAMPUS =====",
+    "Program ditutup."
+  ]
+}

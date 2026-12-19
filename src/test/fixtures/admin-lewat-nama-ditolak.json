@@ -1,0 +1,31 @@
+{
+  "name": "admin-lewat-nama-ditolak",
+  "description": "Petugas gagal masuk lewat nama, berhasil lewat ID kartu.",
+  "inputs": [
+    "Petugas",
+    "ADMIN001",
+    "0",
+    "keluar"
+  ],
+  "lines": [
+    "",
+    "===== PERPUSTAKAAN KAMPUS =====",
+    "Akun tidak ditemukan. Ketik 'daftar' untuk membuat akun baru.",
+    "",
+    "===== PERPUSTAKAAN KAMPUS =====",
+    "Selamat datang, Petugas",
+    "",
+    "--- MENU ---",
+    "1. Cari buku",
+    "2. Pinjam buku",
+    "3. Pinjaman saya",
+    "4. Kembalikan buku",
+    "5. Tambah buku (admin)",
+    "6. Lihat semua pinjaman (admin)",
+    "0. Logout",
+    "Sampai jumpa!",
+    "",
+    "===== PERPUSTAKAAN KAMPUS =====",
+    "Program ditutup."
+  ]
+}
