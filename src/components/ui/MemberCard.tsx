@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Member } from "../../data/members";
 import { NumberBadge, type BadgeTone } from "./NumberBadge";
 
@@ -17,6 +18,7 @@ export function MemberCard({ member, index }: MemberCardProps) {
   return (
     <article
       className="member-card"
+      style={{ "--stagger": index } as CSSProperties}
       aria-label={`${member.nama}, ${member.peran}, NIM ${member.nim}`}
     >
       <div className="member-card__head">

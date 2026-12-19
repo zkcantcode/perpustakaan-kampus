@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 
 export type ThemeMode = "system" | "light" | "dark";
 export type ResolvedTheme = "light" | "dark";
@@ -24,14 +24,25 @@ function readStoredMode(): ThemeMode {
   return "system";
 }
 
+function applyThemeToDocument(resolved: ResolvedTheme) {
+  document.documentElement.dataset.theme = resolved;
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+  if (meta) {
+    meta.content = resolved === "dark" ? "#0b0c0e" : "#f1f1ec";
+  }
+  const favicon = document.getElementById("favicon") as HTMLLinkElement | null;
+  if (favicon) {
+    favicon.href = resolved === "dark" ? "/icon-dark.webp" : "/icon-light.webp";
+  }
+}
+
 /**
  * Tema mengikuti prefers-color-scheme pada kunjungan pertama.
- * Pilihan manual disimpan ke localStorage dengan try/catch agar tidak
- * menghalangi render saat storage diblokir. Data simulasi Live Preview
- * tetap hanya hidup di memori halaman.
+ * Pilihan manual diterapkan sinkron sebelum paint agar bebas delay di mobile,
+ * dan disimpan ke localStorage dengan try/catch.
  */
 export function useTheme() {
-  const [mode, setMode] = useState<ThemeMode>(() =>
+  const [mode, setModeState] = useState<ThemeMode>(() =>
     typeof window === "undefined" ? "system" : readStoredMode(),
   );
   const [systemDark, setSystemDark] = useState<boolean>(systemPrefersDark);
@@ -46,25 +57,24 @@ export function useTheme() {
 
   const resolved: ResolvedTheme = mode === "system" ? (systemDark ? "dark" : "light") : mode;
 
-  useEffect(() => {
-    document.documentElement.dataset.theme = resolved;
-    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
-    if (meta) {
-      meta.content = resolved === "dark" ? "#0b0c0e" : "#f1f1ec";
-    }
-    const favicon = document.getElementById("favicon") as HTMLLinkElement | null;
-    if (favicon) {
-      favicon.href = resolved === "dark" ? "/icon-dark.webp" : "/icon-light.webp";
-    }
+  useLayoutEffect(() => {
+    applyThemeToDocument(resolved);
   }, [resolved]);
 
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, mode);
-    } catch {
-      // Abaikan: tema tetap berfungsi untuk sesi halaman ini.
-    }
-  }, [mode]);
+  const setMode = useCallback(
+    (nextMode: ThemeMode) => {
+      const nextResolved: ResolvedTheme =
+        nextMode === "system" ? (systemDark ? "dark" : "light") : nextMode;
+      applyThemeToDocument(nextResolved);
+      setModeState(nextMode);
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, nextMode);
+      } catch {
+        // Abaikan: tema tetap berfungsi untuk sesi halaman ini.
+      }
+    },
+    [systemDark],
+  );
 
   return { mode, resolved, setMode };
 }

@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { Chip } from "./Chip";
 import { NumberBadge, type BadgeTone } from "./NumberBadge";
 
@@ -28,7 +29,11 @@ export function RuleList({ title, intro, rows, ariaLabel }: RuleListProps) {
       <p className="rule-group__intro">{intro}</p>
       <ol className="rule-list" aria-label={ariaLabel}>
         {rows.map((row, index) => (
-          <li key={row.urutan} className="rule-item">
+          <li
+            key={row.urutan}
+            className="rule-item"
+            style={{ "--stagger": index } as CSSProperties}
+          >
             <NumberBadge tone={BADGE_TONES[index % BADGE_TONES.length]}>
               {String(row.urutan).padStart(2, "0")}
             </NumberBadge>

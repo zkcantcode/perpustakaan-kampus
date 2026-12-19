@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowUp } from "lucide-react";
+import { useMagnetic } from "../../hooks/useMagnetic";
 
 const SHOW_AFTER_PX = 400;
 
@@ -13,6 +14,7 @@ const SHOW_AFTER_PX = 400;
 export function BackToTop() {
   const [pastThreshold, setPastThreshold] = useState(false);
   const [nearEnd, setNearEnd] = useState(false);
+  const magneticRef = useMagnetic<HTMLButtonElement>(3.5);
 
   useEffect(() => {
     let frame = 0;
@@ -56,6 +58,7 @@ export function BackToTop() {
 
   return (
     <button
+      ref={magneticRef}
       type="button"
       className="back-to-top"
       data-visible={visible}

@@ -53,11 +53,11 @@ export function ProjectSection({ onOpenViewer }: ProjectSectionProps) {
             </div>
 
             <div className="project-actions">
-              <Button variant="solid" onClick={() => onOpenViewer("live")}>
+              <Button variant="solid" className="btn--diag" onClick={() => onOpenViewer("live")}>
                 Coba Live Preview
                 <ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" />
               </Button>
-              <Button variant="outline" onClick={() => onOpenViewer("kode")}>
+              <Button variant="outline" className="btn--diag" onClick={() => onOpenViewer("kode")}>
                 Lihat kode
                 <ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" />
               </Button>

@@ -1,27 +1,36 @@
+import type { CSSProperties } from "react";
 import type { HighlightedLine } from "../../lib/python-highlighter";
+import { CODE_MARKERS } from "./code-markers";
 
 interface CodeEditorProps {
   lines: HighlightedLine[] | null;
   loading: boolean;
   error: boolean;
   onRetry?: () => void;
+  flashedSymbol?: string | null;
 }
 
-/**
- * Penanda bagian kode yang bisa dirujuk dari section lain (blueprint 4.1).
- * Diberi id `kode-<simbol>` dan label kecil di ujung baris definisi.
- */
-const CODE_MARKERS = [
-  "KARTU_ADMIN",
-  "MAKS_PINJAM",
-  "cari_kartu",
-  "daftar_akun",
-  "tampilkan_buku",
-  "pinjam_buku",
-  "kembalikan_buku",
-  "tambah_buku",
-  "lihat_semua_pinjaman",
-] as const;
+/** Pola baris realistis untuk skeleton editor Python (indentasi & lebar bervariasi). */
+const SKELETON_ROWS: readonly { indent: number; width: string }[] = [
+  { indent: 0, width: "26%" },
+  { indent: 0, width: "38%" },
+  { indent: 0, width: "0%" },
+  { indent: 0, width: "44%" },
+  { indent: 1, width: "52%" },
+  { indent: 1, width: "48%" },
+  { indent: 1, width: "56%" },
+  { indent: 0, width: "12%" },
+  { indent: 0, width: "0%" },
+  { indent: 0, width: "34%" },
+  { indent: 1, width: "62%" },
+  { indent: 1, width: "46%" },
+  { indent: 2, width: "58%" },
+  { indent: 2, width: "42%" },
+  { indent: 1, width: "36%" },
+  { indent: 0, width: "0%" },
+  { indent: 0, width: "40%" },
+  { indent: 1, width: "50%" },
+];
 
 function markerForLine(raw: string): string | undefined {
   for (const symbol of CODE_MARKERS) {
@@ -32,7 +41,13 @@ function markerForLine(raw: string): string | undefined {
   return undefined;
 }
 
-export function CodeEditor({ lines, loading, error, onRetry }: CodeEditorProps) {
+export function CodeEditor({
+  lines,
+  loading,
+  error,
+  onRetry,
+  flashedSymbol,
+}: CodeEditorProps) {
   return (
     <div
       className="code-scroll"
@@ -41,7 +56,28 @@ export function CodeEditor({ lines, loading, error, onRetry }: CodeEditorProps) 
       tabIndex={0}
     >
       {loading ? (
-        <p className="code-state">Memuat source code…</p>
+        <div className="code-skeleton" role="status" aria-live="polite">
+          <span className="sr-only">Memuat source code perpustakaan.py…</span>
+          {SKELETON_ROWS.map((row, index) => (
+            <div key={index} className="code-line code-skeleton__row" aria-hidden="true">
+              <span className="code-line__no">{index + 1}</span>
+              <span className="code-skeleton__track">
+                {row.width !== "0%" ? (
+                  <span
+                    className="code-skeleton__bar"
+                    style={
+                      {
+                        width: row.width,
+                        marginLeft: `${row.indent * 1.5}rem`,
+                        "--sk-i": index,
+                      } as CSSProperties
+                    }
+                  />
+                ) : null}
+              </span>
+            </div>
+          ))}
+        </div>
       ) : error ? (
         <div className="code-state" role="alert">
           <p>Source code tidak bisa dimuat. Periksa koneksi lalu coba muat ulang.</p>
@@ -61,7 +97,9 @@ export function CodeEditor({ lines, loading, error, onRetry }: CodeEditorProps) 
                 key={index}
                 id={marker ? `kode-${marker}` : undefined}
                 data-symbol={marker}
-                className={`code-line${marker ? " code-line--marked" : ""}`}
+                className={`code-line${marker ? " code-line--marked" : ""}${
+                  marker && marker === flashedSymbol ? " code-line--flash" : ""
+                }`}
               >
                 <span className="code-line__no" aria-hidden="true">
                   {index + 1}

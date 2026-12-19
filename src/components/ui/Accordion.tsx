@@ -25,8 +25,13 @@ export function Accordion({ title, children, defaultOpen = false }: AccordionPro
         onClick={() => setOpen((value) => !value)}
       >
         <span>{title}</span>
-        <span className="accordion__icon" aria-hidden="true">
-          {open ? <Minus size={18} strokeWidth={2} /> : <Plus size={18} strokeWidth={2} />}
+        <span className="accordion__icon" data-open={open} aria-hidden="true">
+          <span className="accordion__glyph accordion__glyph--plus">
+            <Plus size={18} strokeWidth={2} />
+          </span>
+          <span className="accordion__glyph accordion__glyph--minus">
+            <Minus size={18} strokeWidth={2} />
+          </span>
         </span>
       </button>
       <div className="accordion__wrap" data-open={open}>

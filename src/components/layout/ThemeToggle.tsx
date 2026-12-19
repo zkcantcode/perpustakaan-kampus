@@ -1,4 +1,5 @@
-import { Monitor, Moon, Sun } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Monitor, Moon, Smartphone, Sun } from "lucide-react";
 import type { ResolvedTheme, ThemeMode } from "../../hooks/useTheme";
 
 interface ThemeToggleProps {
@@ -19,10 +20,36 @@ const MODE_LABEL: Record<ThemeMode, string> = {
   dark: "gelap",
 };
 
+function detectMobileDevice(): boolean {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+    return false;
+  }
+  const coarsePointer = window.matchMedia("(pointer: coarse)").matches;
+  const narrowScreen = window.matchMedia("(max-width: 767px)").matches;
+  const mobileUa = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  return coarsePointer || narrowScreen || mobileUa;
+}
+
 export function ThemeToggle({ mode, resolved, onChange }: ThemeToggleProps) {
+  const [isMobile, setIsMobile] = useState<boolean>(detectMobileDevice);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const coarse = window.matchMedia("(pointer: coarse)");
+    const narrow = window.matchMedia("(max-width: 767px)");
+    const sync = () => setIsMobile(detectMobileDevice());
+    coarse.addEventListener("change", sync);
+    narrow.addEventListener("change", sync);
+    return () => {
+      coarse.removeEventListener("change", sync);
+      narrow.removeEventListener("change", sync);
+    };
+  }, []);
+
   const next = NEXT_MODE[mode];
-  const Icon = mode === "light" ? Sun : mode === "dark" ? Moon : Monitor;
-  const modeKey = mode === "system" ? `system-${resolved}` : mode;
+  const SystemIcon = isMobile ? Smartphone : Monitor;
+  const Icon = mode === "light" ? Sun : mode === "dark" ? Moon : SystemIcon;
+  const modeKey = mode === "system" ? `system-${isMobile ? "mobile" : "desktop"}-${resolved}` : mode;
   const currentText =
     mode === "system"
       ? `ikut sistem, saat ini ${resolved === "dark" ? "gelap" : "terang"}`

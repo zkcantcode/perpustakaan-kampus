@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
+import { BlueprintSpotlight } from "../components/ui/BlueprintSpotlight";
 import { CursorEffect } from "../components/ui/CursorEffect";
 import { BackToTop } from "../components/ui/BackToTop";
 import { SiteHeader } from "../components/layout/SiteHeader";
 import { NAV_ITEMS } from "../data/navigation";
-import { CodeViewerDialog } from "../features/code-viewer/CodeViewerDialog";
 import type { ViewerTab } from "../features/code-viewer/CodeViewerHeader";
 import { useActiveSection } from "../hooks/useActiveSection";
 import { useTheme } from "../hooks/useTheme";
@@ -14,6 +14,12 @@ import { MembersSection } from "../sections/MembersSection";
 import { ProjectSection } from "../sections/ProjectSection";
 import { RulesSection } from "../sections/RulesSection";
 import { ThankYouSection } from "../sections/ThankYouSection";
+
+const CodeViewerDialog = lazy(() =>
+  import("../features/code-viewer/CodeViewerDialog").then((mod) => ({
+    default: mod.CodeViewerDialog,
+  })),
+);
 
 const SECTION_IDS = NAV_ITEMS.map((item) => item.id);
 
@@ -97,14 +103,17 @@ export function App() {
       </main>
 
       {viewerMounted ? (
-        <CodeViewerDialog
-          open={viewerOpen}
-          activeTab={viewerTab}
-          onTabChange={setViewerTab}
-          onClose={closeViewer}
-        />
+        <Suspense fallback={null}>
+          <CodeViewerDialog
+            open={viewerOpen}
+            activeTab={viewerTab}
+            onTabChange={setViewerTab}
+            onClose={closeViewer}
+          />
+        </Suspense>
       ) : null}
 
+      <BlueprintSpotlight />
       <CursorEffect />
       <BackToTop />
     </div>

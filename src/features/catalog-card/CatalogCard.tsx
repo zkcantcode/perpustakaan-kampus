@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { createSession, formatBookTable } from "../../lib/library-engine";
 
 const seed = createSession();
@@ -33,12 +34,25 @@ export function CatalogCard() {
           <span className="catalog-card__tag">Katalog buku</span>
         </div>
         <div className="catalog-card__table" aria-hidden="true">
-          {tableLines.map((line, index) => (
-            <span key={index} className="catalog-card__line">
-              {line}
-            </span>
-          ))}
-          <span className="catalog-card__line catalog-card__line--extra"> </span>
+          {tableLines.map((line, index) => {
+            const isBookRow = index >= 3 && index < tableLines.length - 1;
+            return (
+              <span
+                key={index}
+                className={`catalog-card__line${isBookRow ? " catalog-card__line--book" : ""}`}
+                style={{ "--line-i": index } as CSSProperties}
+              >
+                {line}
+              </span>
+            );
+          })}
+          <span
+            className="catalog-card__line catalog-card__line--prompt"
+            style={{ "--line-i": tableLines.length } as CSSProperties}
+          >
+            <span className="catalog-card__prompt-sign">&gt;</span>
+            <span className="catalog-card__cursor" />
+          </span>
           <span className="catalog-card__line catalog-card__line--extra"> </span>
         </div>
 

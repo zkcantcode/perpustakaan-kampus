@@ -1,7 +1,54 @@
+import { Fragment, useState } from "react";
 import { ExternalLink } from "lucide-react";
 import { PageContainer } from "../components/layout/PageContainer";
 import { CodeBlock } from "../components/ui/CodeBlock";
 import { SectionHeading } from "../components/ui/SectionHeading";
+
+interface LogicPredicate {
+  id: string;
+  label: string;
+  lines: readonly number[];
+  note: string;
+}
+
+const LOGIC_PREDICATES: readonly LogicPredicate[] = [
+  {
+    id: "berhasil",
+    label: "berhasil",
+    lines: [13, 14, 15, 16],
+    note: "Semua syarat terpenuhi → stok berkurang 1 dan buku dicatat ke pinjaman.",
+  },
+  {
+    id: "angka",
+    label: "angka",
+    lines: [1, 2],
+    note: "Bila gagal → cetak \"ID harus berupa angka!\"",
+  },
+  {
+    id: "ada",
+    label: "ada",
+    lines: [5, 6],
+    note: "Bila ID di luar rentang → cetak \"Buku tidak ditemukan.\"",
+  },
+  {
+    id: "stok",
+    label: "stok > 0",
+    lines: [7, 8],
+    note: "Bila stok nol → cetak \"Maaf, stok buku habis.\"",
+  },
+  {
+    id: "belum",
+    label: "¬sudahDipinjam",
+    lines: [9, 10],
+    note: "Bila sudah ada di pinjaman kartu → cetak \"Kamu sedang meminjam buku ini.\"",
+  },
+  {
+    id: "kuota",
+    label: "jumlahPinjaman < 3",
+    lines: [11, 12],
+    note: "Bila sudah 3 buku → cetak \"Maksimal meminjam 3 buku.\"",
+  },
+];
 
 const FUNGSI_SEED = `judul_buku = [
     "Matematika Diskrit",
@@ -44,6 +91,12 @@ const LOGIKA_PINJAM = `    if not teks.isdigit():
             print("Berhasil meminjam:", judul_buku[id_buku - 1])`;
 
 export function ConceptSection() {
+  const [hoveredPredicate, setHoveredPredicate] = useState<string | null>(null);
+  const [pinnedPredicate, setPinnedPredicate] = useState<string | null>(null);
+
+  const activeId = hoveredPredicate ?? pinnedPredicate;
+  const activePredicate = LOGIC_PREDICATES.find((item) => item.id === activeId) ?? null;
+
   return (
     <section id="konsep" aria-labelledby="konsep-heading" className="section-y">
       <PageContainer>
@@ -108,12 +161,44 @@ export function ConceptSection() {
               </p>
               <div
                 className="concept-formula"
-                role="math"
-                aria-label="Peminjaman berhasil jika dan hanya jika ID berupa angka, buku ada, stok lebih dari nol, belum sedang dipinjam, dan jumlah pinjaman kurang dari tiga."
+                role="group"
+                aria-label="Rumus logika peminjaman interaktif. Pilih predikat untuk menyorot baris kode Python terkait."
               >
-                <code>
-                  berhasil ⇔ angka ∧ ada ∧ stok &gt; 0 ∧ ¬sudahDipinjam ∧ jumlahPinjaman &lt; 3
-                </code>
+                <div className="concept-formula__expr">
+                  {LOGIC_PREDICATES.map((item, index) => {
+                    const isActive = activeId === item.id;
+                    const connector = index === 0 ? null : index === 1 ? "⇔" : "∧";
+                    return (
+                      <Fragment key={item.id}>
+                        {connector ? (
+                          <span className="logic-op" aria-hidden="true">
+                            {connector}
+                          </span>
+                        ) : null}
+                        <button
+                          type="button"
+                          className="logic-token"
+                          data-active={isActive ? "true" : "false"}
+                          aria-pressed={pinnedPredicate === item.id}
+                          onMouseEnter={() => setHoveredPredicate(item.id)}
+                          onMouseLeave={() => setHoveredPredicate(null)}
+                          onFocus={() => setHoveredPredicate(item.id)}
+                          onBlur={() => setHoveredPredicate(null)}
+                          onClick={() =>
+                            setPinnedPredicate((prev) => (prev === item.id ? null : item.id))
+                          }
+                        >
+                          {item.label}
+                        </button>
+                      </Fragment>
+                    );
+                  })}
+                </div>
+                <p className="concept-formula__hint" aria-live="polite">
+                  {activePredicate
+                    ? activePredicate.note
+                    : "Arahkan kursor atau ketuk salah satu syarat untuk menyorot baris kodenya."}
+                </p>
               </div>
               <p className="concept-row__body">
                 Rangkaian <code className="inline-code">if</code> /{" "}
@@ -122,7 +207,7 @@ export function ConceptSection() {
                 menentukan pesan mana yang muncul lebih dulu.
               </p>
               <a
-                className="btn btn-outline mt-4"
+                className="btn btn-outline btn--diag mt-4"
                 href="https://docs.python.org/3/"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -132,7 +217,10 @@ export function ConceptSection() {
               </a>
             </div>
             <div className="concept-row__code">
-              <CodeBlock code={LOGIKA_PINJAM} />
+              <CodeBlock
+                code={LOGIKA_PINJAM}
+                highlightedLines={activePredicate?.lines}
+              />
             </div>
           </div>
         </div>

@@ -38,7 +38,10 @@ export function CodeViewerDialog({
   const [lines, setLines] = useState<HighlightedLine[] | null>(null);
   const [copyState, setCopyState] = useState<CopyState>("idle");
   const [filesOpen, setFilesOpen] = useState(false);
+  const [activeSymbol, setActiveSymbol] = useState<string | null>(null);
+  const [flashedSymbol, setFlashedSymbol] = useState<string | null>(null);
   const copyTimerRef = useRef<number | null>(null);
+  const flashTimerRef = useRef<number | null>(null);
 
   // Source code asli dari public/source/perpustakaan.py, diambil saat viewer pertama dibuka.
   useEffect(() => {
@@ -92,8 +95,34 @@ export function CodeViewerDialog({
       if (copyTimerRef.current !== null) {
         window.clearTimeout(copyTimerRef.current);
       }
+      if (flashTimerRef.current !== null) {
+        window.clearTimeout(flashTimerRef.current);
+      }
     };
   }, []);
+
+  const handleJumpToSymbol = (symbol: string) => {
+    setActiveSymbol(symbol);
+    setFilesOpen(false);
+    const target = document.getElementById(`kode-${symbol}`);
+    if (target) {
+      const reduce =
+        typeof window.matchMedia === "function" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    }
+    if (flashTimerRef.current !== null) {
+      window.clearTimeout(flashTimerRef.current);
+    }
+    setFlashedSymbol(null);
+    window.requestAnimationFrame(() => {
+      setFlashedSymbol(symbol);
+      flashTimerRef.current = window.setTimeout(() => {
+        setFlashedSymbol(null);
+        flashTimerRef.current = null;
+      }, 1100);
+    });
+  };
 
   const handleCopy = async () => {
     if (source === null) return;
@@ -161,14 +190,22 @@ export function CodeViewerDialog({
                 id="viewer-mobile-file-list"
                 className="viewer-mobile-file-list border-t border-line"
               >
-                <FileExplorer />
+                <FileExplorer
+                  activeSymbol={activeSymbol}
+                  onJumpToSymbol={handleJumpToSymbol}
+                  disabled={loading || status === "error"}
+                />
               </div>
             ) : null}
           </div>
 
           <div className="viewer-code-layout">
             <aside className="viewer-sidebar">
-              <FileExplorer />
+              <FileExplorer
+                activeSymbol={activeSymbol}
+                onJumpToSymbol={handleJumpToSymbol}
+                disabled={loading || status === "error"}
+              />
             </aside>
 
             <div className="viewer-workspace">
@@ -181,14 +218,18 @@ export function CodeViewerDialog({
                   <Button
                     variant="secondary"
                     size="sm"
+                    data-copied={copyState === "copied" ? "true" : "false"}
                     onClick={handleCopy}
                     disabled={source === null}
                   >
-                    {copyState === "copied" ? (
-                      <Check size={15} strokeWidth={2} aria-hidden="true" />
-                    ) : (
-                      <Copy size={15} strokeWidth={1.75} aria-hidden="true" />
-                    )}
+                    <span className="copy-morph copy-morph--md" aria-hidden="true">
+                      <span className="copy-morph__icon copy-morph__icon--copy">
+                        <Copy size={15} strokeWidth={1.75} />
+                      </span>
+                      <span className="copy-morph__icon copy-morph__icon--check">
+                        <Check size={15} strokeWidth={2.2} />
+                      </span>
+                    </span>
                     {copyState === "copied" ? "Tersalin" : "Salin kode"}
                   </Button>
                 </div>
@@ -205,6 +246,7 @@ export function CodeViewerDialog({
                 loading={loading}
                 error={status === "error"}
                 onRetry={handleRetryFetch}
+                flashedSymbol={flashedSymbol}
               />
             </div>
           </div>

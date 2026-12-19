@@ -7,6 +7,7 @@ import { PROJECT } from "../../data/project";
 interface CodeBlockProps {
   code: string;
   fileName?: string;
+  highlightedLines?: readonly number[];
 }
 
 type CopyState = "idle" | "copied" | "error";
@@ -20,12 +21,43 @@ function plainLines(code: string): HighlightedLine[] {
  * Highlight memakai Shiki yang sama dengan Code Viewer; teks kode
  * persis potongan perpustakaan.py dari data section.
  */
-export function CodeBlock({ code, fileName = PROJECT.fileName }: CodeBlockProps) {
+export function CodeBlock({
+  code,
+  fileName = PROJECT.fileName,
+  highlightedLines,
+}: CodeBlockProps) {
+  const rootRef = useRef<HTMLDivElement>(null);
   const [lines, setLines] = useState<HighlightedLine[]>(() => plainLines(code));
   const [copyState, setCopyState] = useState<CopyState>("idle");
+  const [nearViewport, setNearViewport] = useState<boolean>(
+    () => typeof IntersectionObserver === "undefined",
+  );
   const timerRef = useRef<number | null>(null);
 
+  // Tunda pemuatan Shiki (~261 kB) sampai blok kode mendekati viewport
+  // agar initial load di perangkat mobile tidak terbebani.
   useEffect(() => {
+    if (nearViewport) return;
+    const node = rootRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") {
+      setNearViewport(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setNearViewport(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "320px 0px" },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [nearViewport]);
+
+  useEffect(() => {
+    if (!nearViewport) return;
     let cancelled = false;
     highlightPython(code)
       .then((result) => {
@@ -37,7 +69,7 @@ export function CodeBlock({ code, fileName = PROJECT.fileName }: CodeBlockProps)
     return () => {
       cancelled = true;
     };
-  }, [code]);
+  }, [code, nearViewport]);
 
   useEffect(() => {
     return () => {
@@ -62,8 +94,11 @@ export function CodeBlock({ code, fileName = PROJECT.fileName }: CodeBlockProps)
     }
   };
 
+  const activeLineSet =
+    highlightedLines && highlightedLines.length > 0 ? new Set(highlightedLines) : null;
+
   return (
-    <div className="code-block">
+    <div ref={rootRef} className={`code-block${activeLineSet ? " code-block--focusing" : ""}`}>
       <div className="code-block__bar">
         <span className="code-block__dots" aria-hidden="true">
           <i />
@@ -77,14 +112,18 @@ export function CodeBlock({ code, fileName = PROJECT.fileName }: CodeBlockProps)
         <button
           type="button"
           className="code-block__copy"
+          data-copied={copyState === "copied" ? "true" : "false"}
           onClick={handleCopy}
           aria-label={`Salin potongan kode ${fileName}`}
         >
-          {copyState === "copied" ? (
-            <Check size={14} strokeWidth={2} aria-hidden="true" />
-          ) : (
-            <Copy size={14} strokeWidth={1.75} aria-hidden="true" />
-          )}
+          <span className="copy-morph" aria-hidden="true">
+            <span className="copy-morph__icon copy-morph__icon--copy">
+              <Copy size={14} strokeWidth={1.75} />
+            </span>
+            <span className="copy-morph__icon copy-morph__icon--check">
+              <Check size={14} strokeWidth={2.2} />
+            </span>
+          </span>
           <span>{copyState === "copied" ? "Tersalin" : "Salin"}</span>
         </button>
       </div>
@@ -95,20 +134,27 @@ export function CodeBlock({ code, fileName = PROJECT.fileName }: CodeBlockProps)
       ) : null}
       <pre tabIndex={0} aria-label="Potongan kode perpustakaan.py">
         <code>
-          {lines.map((line, lineIndex) => (
-            <span key={lineIndex} className="code-block__line">
-              {line.length === 0
-                ? " "
-                : line.map((token, tokenIndex) => (
-                    <span
-                      key={tokenIndex}
-                      style={token.color ? { color: token.color } : undefined}
-                    >
-                      {token.content}
-                    </span>
-                  ))}
-            </span>
-          ))}
+          {lines.map((line, lineIndex) => {
+            const lineNumber = lineIndex + 1;
+            const isHighlighted = activeLineSet?.has(lineNumber) ?? false;
+            return (
+              <span
+                key={lineIndex}
+                className={`code-block__line${isHighlighted ? " code-block__line--active" : ""}`}
+              >
+                {line.length === 0
+                  ? " "
+                  : line.map((token, tokenIndex) => (
+                      <span
+                        key={tokenIndex}
+                        style={token.color ? { color: token.color } : undefined}
+                      >
+                        {token.content}
+                      </span>
+                    ))}
+              </span>
+            );
+          })}
         </code>
       </pre>
     </div>

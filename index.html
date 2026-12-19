@@ -65,9 +65,103 @@
         }
       })();
     </script>
+    <style>
+      /* Pre-hydration skeleton: tampil hanya saat JS belum siap (0ms delay buatan). */
+      .boot-sk {
+        --sk-bg: #0b0c0e;
+        --sk-line: #2a2c32;
+        --sk-fill: rgba(236, 236, 230, 0.08);
+        --sk-hi: rgba(111, 227, 255, 0.14);
+        max-width: 1200px;
+        min-height: 100dvh;
+        margin: 0 auto;
+        border-inline: 1px solid var(--sk-line);
+        background: var(--sk-bg);
+      }
+      :root[data-theme="light"] .boot-sk {
+        --sk-bg: #f1f1ec;
+        --sk-line: #c4c4bb;
+        --sk-fill: rgba(13, 14, 17, 0.08);
+        --sk-hi: rgba(11, 79, 224, 0.12);
+      }
+      .boot-sk__bar {
+        height: 56px;
+        border-bottom: 1px solid var(--sk-line);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 16px;
+      }
+      .boot-sk__body {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2.5rem;
+        padding: clamp(2rem, 1.4rem + 2.5vw, 3.5rem) clamp(12px, 3vw, 32px);
+      }
+      @media (min-width: 1024px) {
+        .boot-sk__body {
+          grid-template-columns: minmax(0, 7.5fr) minmax(0, 4.5fr);
+          align-items: center;
+        }
+      }
+      .boot-sk__block {
+        position: relative;
+        overflow: hidden;
+        background: var(--sk-fill);
+      }
+      .boot-sk__block::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, transparent, var(--sk-hi), transparent);
+        transform: translateX(-100%);
+        animation: boot-sweep 1.25s ease-in-out infinite;
+      }
+      .boot-sk__stack {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .boot-sk__btns {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 10px;
+      }
+      @keyframes boot-sweep {
+        to {
+          transform: translateX(100%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .boot-sk__block::after {
+          animation: none;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div class="boot-sk" aria-hidden="true">
+        <div class="boot-sk__bar">
+          <div class="boot-sk__block" style="width: 180px; height: 22px"></div>
+          <div class="boot-sk__block" style="width: 110px; height: 28px"></div>
+        </div>
+        <div class="boot-sk__body">
+          <div class="boot-sk__stack">
+            <div class="boot-sk__block" style="width: 92%; height: 42px"></div>
+            <div class="boot-sk__block" style="width: 68%; height: 42px"></div>
+            <div class="boot-sk__block" style="width: 84%; height: 18px; margin-top: 8px"></div>
+            <div class="boot-sk__block" style="width: 66%; height: 18px"></div>
+            <div class="boot-sk__btns">
+              <div class="boot-sk__block" style="height: 48px"></div>
+              <div class="boot-sk__block" style="height: 48px"></div>
+            </div>
+          </div>
+          <div class="boot-sk__block" style="height: 240px; border: 1px solid var(--sk-line)"></div>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

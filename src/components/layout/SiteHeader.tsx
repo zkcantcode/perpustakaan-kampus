@@ -30,7 +30,45 @@ export function SiteHeader({
   const themeCellRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLElement>(null);
   const scrimRef = useRef<HTMLDivElement>(null);
+  const progressRef = useRef<HTMLDivElement>(null);
   const hasToggledRef = useRef(false);
+
+  // Garis progres baca 2px di tepi bawah header (tinggi scroll di-cache agar bebas reflow saat scroll).
+  useEffect(() => {
+    const bar = progressRef.current;
+    if (!bar) return;
+    let frame = 0;
+    let maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+    const update = () => {
+      frame = 0;
+      const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    };
+
+    const schedule = () => {
+      if (frame === 0) frame = window.requestAnimationFrame(update);
+    };
+
+    const measure = () => {
+      maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+      schedule();
+    };
+
+    update();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", measure, { passive: true });
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined" ? new ResizeObserver(measure) : null;
+    resizeObserver?.observe(document.documentElement);
+
+    return () => {
+      if (frame !== 0) window.cancelAnimationFrame(frame);
+      resizeObserver?.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
 
   // Tutup otomatis saat viewport membesar melewati breakpoint desktop (900px).
   useEffect(() => {
@@ -229,6 +267,7 @@ export function SiteHeader({
             </button>
           </div>
         </div>
+        <div ref={progressRef} className="reading-progress" aria-hidden="true" />
       </header>
 
       <div

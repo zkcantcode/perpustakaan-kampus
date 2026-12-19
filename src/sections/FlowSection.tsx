@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { ArrowLeft, ArrowRight, ChevronRight } from "lucide-react";
 import { FLOW_NOTE, FLOW_STEPS, type FlowStep } from "../data/flow";
 import { PageContainer } from "../components/layout/PageContainer";
 import { Chip } from "../components/ui/Chip";
@@ -13,7 +14,21 @@ function stepNumber(index: number): string {
   return String(index + 1).padStart(2, "0");
 }
 
-function Snippet({ step, label }: { step: FlowStep; label: string }) {
+function Snippet({
+  step,
+  label,
+  animated = false,
+}: {
+  step: FlowStep;
+  label: string;
+  animated?: boolean;
+}) {
+  const startIndices = step.exchanges.reduce<number[]>((acc, _exchange, index) => {
+    const prev = index === 0 ? 0 : acc[index - 1] + 1 + step.exchanges[index - 1].output.length;
+    return [...acc, prev];
+  }, []);
+  const totalLines = step.exchanges.reduce((sum, ex) => sum + 1 + ex.output.length, 0);
+
   return (
     <TerminalWindow
       title="perpustakaan.py"
@@ -23,25 +38,43 @@ function Snippet({ step, label }: { step: FlowStep; label: string }) {
       bodyTabIndex={0}
     >
       {step.exchanges.map((exchange, index) => (
-        <TerminalExchangeView key={index} exchange={exchange} />
+        <TerminalExchangeView
+          key={index}
+          exchange={exchange}
+          animated={animated}
+          startIndex={startIndices[index] ?? 0}
+        />
       ))}
+      {animated ? (
+        <div
+          className="flow-terminal-cursor terminal-stream-line"
+          style={{ "--term-line": totalLines } as CSSProperties}
+          aria-hidden="true"
+        >
+          <span className="catalog-card__prompt-sign">&gt;</span>
+          <span className="catalog-card__cursor" />
+        </div>
+      ) : null}
     </TerminalWindow>
   );
 }
 
 export function FlowSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState<"next" | "prev">("next");
   const [mobileActive, setMobileActive] = useState(0);
   const stepRefs = useRef<Array<HTMLLIElement | null>>([]);
 
   // Di bawah 900px keempat langkah tampil bertumpuk (selaras dengan CSS).
-  // Penanda langkah aktif mengikuti posisi scroll agar daftar panjang mudah diikuti.
+  // Listener scroll hanya dipasang pada viewport < 900px agar desktop nol overhead.
   useEffect(() => {
+    if (typeof window.matchMedia !== "function") return;
+    const desktopQuery = window.matchMedia("(min-width: 900px)");
     let frame = 0;
+    let listening = false;
 
     const update = () => {
       frame = 0;
-      if (window.matchMedia("(min-width: 900px)").matches) return;
       const marker = window.innerHeight * 0.36;
       let current = 0;
       stepRefs.current.forEach((element, index) => {
@@ -55,16 +88,44 @@ export function FlowSection() {
       if (frame === 0) frame = window.requestAnimationFrame(update);
     };
 
-    update();
-    window.addEventListener("scroll", schedule, { passive: true });
-    window.addEventListener("resize", schedule);
+    const attach = () => {
+      if (listening) return;
+      listening = true;
+      update();
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule, { passive: true });
+    };
 
-    return () => {
-      if (frame !== 0) window.cancelAnimationFrame(frame);
+    const detach = () => {
+      if (!listening) return;
+      listening = false;
+      if (frame !== 0) {
+        window.cancelAnimationFrame(frame);
+        frame = 0;
+      }
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
     };
+
+    const syncMode = () => {
+      if (desktopQuery.matches) detach();
+      else attach();
+    };
+
+    syncMode();
+    desktopQuery.addEventListener("change", syncMode);
+
+    return () => {
+      desktopQuery.removeEventListener("change", syncMode);
+      detach();
+    };
   }, []);
+
+  const selectStep = (next: number) => {
+    if (next === activeIndex || next < 0 || next >= FLOW_STEPS.length) return;
+    setDirection(next > activeIndex ? "next" : "prev");
+    setActiveIndex(next);
+  };
 
   const jumpToStep = (index: number) => {
     setMobileActive(index);
@@ -92,9 +153,12 @@ export function FlowSection() {
       return;
     }
     event.preventDefault();
-    setActiveIndex(next);
+    selectStep(next);
     document.getElementById(`flow-tab-${next}`)?.focus();
   };
+
+  const mobileProgress =
+    FLOW_STEPS.length > 1 ? mobileActive / (FLOW_STEPS.length - 1) : 1;
 
   return (
     <section id="cara-kerja" aria-labelledby="cara-kerja-heading" className="section-y">
@@ -113,7 +177,15 @@ export function FlowSection() {
             role="tablist"
             aria-label="Langkah penggunaan program"
             aria-orientation="vertical"
+            style={
+              {
+                "--active-index": activeIndex,
+                "--tab-count": FLOW_STEPS.length,
+              } as CSSProperties
+            }
           >
+            <span className="flow-tabs__bg" aria-hidden="true" />
+            <span className="flow-tabs__rail" aria-hidden="true" />
             {FLOW_STEPS.map((step, index) => (
               <button
                 key={step.id}
@@ -124,13 +196,19 @@ export function FlowSection() {
                 aria-controls="flow-panel"
                 tabIndex={activeIndex === index ? 0 : -1}
                 className="flow-tab"
-                onClick={() => setActiveIndex(index)}
+                onClick={() => selectStep(index)}
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
               >
                 <NumberBadge tone={STEP_TONES[index % STEP_TONES.length]}>
                   {stepNumber(index)}
                 </NumberBadge>
                 <span className="flow-tab__title">{step.title}</span>
+                <ChevronRight
+                  size={16}
+                  strokeWidth={2}
+                  className="flow-tab__arrow"
+                  aria-hidden="true"
+                />
               </button>
             ))}
           </div>
@@ -141,14 +219,49 @@ export function FlowSection() {
             aria-labelledby={`flow-tab-${activeIndex}`}
             className="flow-detail"
           >
-            <div key={activeIndex} className="animate-step">
+            <div className="flow-detail__bar">
               <Chip tone="lime" className="flow-detail__label">
                 {`Langkah ${activeIndex + 1} dari ${FLOW_STEPS.length}`}
               </Chip>
-              <h3 className="type-sub mt-2">{activeStep.title}</h3>
+
+              <div className="flow-progress" aria-hidden="true">
+                {FLOW_STEPS.map((step, index) => (
+                  <span
+                    key={step.id}
+                    className={`flow-progress__seg${
+                      index <= activeIndex ? " flow-progress__seg--filled" : ""
+                    }${index === activeIndex ? " flow-progress__seg--current" : ""}`}
+                  />
+                ))}
+              </div>
+
+              <div className="flow-pager" role="group" aria-label="Navigasi langkah">
+                <button
+                  type="button"
+                  className="flow-pager__btn"
+                  disabled={activeIndex === 0}
+                  onClick={() => selectStep(activeIndex - 1)}
+                  aria-label="Langkah sebelumnya"
+                >
+                  <ArrowLeft size={16} strokeWidth={2} aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  className="flow-pager__btn"
+                  disabled={activeIndex === FLOW_STEPS.length - 1}
+                  onClick={() => selectStep(activeIndex + 1)}
+                  aria-label="Langkah berikutnya"
+                >
+                  <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+
+            <div key={activeIndex} className="animate-step" data-dir={direction}>
+              <h3 className="type-sub mt-3">{activeStep.title}</h3>
               <p className="flow-detail__desc">{activeStep.description}</p>
               <div className="flow-snippet">
-                <Snippet step={activeStep} label={`Langkah ${activeIndex + 1}`} />
+                <Snippet step={activeStep} label={`Langkah ${activeIndex + 1}`} animated />
               </div>
             </div>
             <p className="flow-note">{FLOW_NOTE}</p>
@@ -172,14 +285,19 @@ export function FlowSection() {
           ))}
         </div>
 
-        <ol className="flow-steps-mobile">
+        <ol
+          className="flow-steps-mobile"
+          style={{ "--mobile-progress": mobileProgress } as CSSProperties}
+        >
           {FLOW_STEPS.map((step, index) => (
             <li
               key={step.id}
               ref={(node) => {
                 stepRefs.current[index] = node;
               }}
-              className={`flow-step${mobileActive === index ? " flow-step--active" : ""}`}
+              className={`flow-step${mobileActive === index ? " flow-step--active" : ""}${
+                index < mobileActive ? " flow-step--passed" : ""
+              }`}
             >
               <div className="flow-step__head">
                 <NumberBadge tone={STEP_TONES[index % STEP_TONES.length]}>

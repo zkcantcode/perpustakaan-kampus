@@ -1,5 +1,6 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Bookmark, ListOrdered, Users } from "lucide-react";
 import { PROJECT } from "../data/project";
+import { useMagnetic } from "../hooks/useMagnetic";
 import { CatalogCard } from "../features/catalog-card/CatalogCard";
 import { Button } from "../components/ui/Button";
 import { CellTicker } from "../components/ui/CellTicker";
@@ -13,23 +14,30 @@ interface HeroSectionProps {
 const TICKER_ITEMS = [
   {
     label: "5 Buku",
+    href: "#konsep",
     icon: <BookOpen size={13} strokeWidth={1.75} aria-hidden="true" />,
   },
   {
     label: "5 Anggota",
+    href: "#anggota",
     icon: <Users size={13} strokeWidth={1.75} aria-hidden="true" />,
   },
   {
     label: "3 Maks. Pinjaman",
+    href: "#aturan",
     icon: <Bookmark size={13} strokeWidth={1.75} aria-hidden="true" />,
   },
   {
     label: "4 Langkah",
+    href: "#cara-kerja",
     icon: <ListOrdered size={13} strokeWidth={1.75} aria-hidden="true" />,
   },
 ] as const;
 
 export function HeroSection({ onOpenViewer }: HeroSectionProps) {
+  const liveBtnRef = useMagnetic<HTMLSpanElement>(3.5);
+  const codeBtnRef = useMagnetic<HTMLSpanElement>(3.5);
+
   return (
     <section className="hero-section" aria-labelledby="hero-title">
       <PageContainer>
@@ -49,14 +57,18 @@ export function HeroSection({ onOpenViewer }: HeroSectionProps) {
               {PROJECT.hero.description}
             </p>
             <div className="hero-actions" data-reveal>
-              <Button variant="solid" onClick={() => onOpenViewer("live")}>
-                Coba Live Preview
-                <ArrowDown size={17} strokeWidth={2} aria-hidden="true" />
-              </Button>
-              <Button variant="outline" onClick={() => onOpenViewer("kode")}>
-                Lihat kode
-                <ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" />
-              </Button>
+              <span ref={liveBtnRef} className="magnetic-wrap">
+                <Button variant="solid" className="btn--down w-full" onClick={() => onOpenViewer("live")}>
+                  Coba Live Preview
+                  <ArrowDown size={17} strokeWidth={2} aria-hidden="true" />
+                </Button>
+              </span>
+              <span ref={codeBtnRef} className="magnetic-wrap">
+                <Button variant="outline" className="btn--diag w-full" onClick={() => onOpenViewer("kode")}>
+                  Lihat kode
+                  <ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" />
+                </Button>
+              </span>
               <a href="#anggota" className="btn btn-outline">
                 Kenali anggota
                 <ArrowRight size={17} strokeWidth={2} aria-hidden="true" />
