@@ -24,9 +24,7 @@ describe("golden test: engine TypeScript vs keluaran perpustakaan.py", () => {
     it(`${fixture.name} (${file.split("/").pop()})`, () => {
       const run = runScript(fixture.inputs);
 
-      // Setiap baris keluaran print() harus identik dengan program Python.
       expect(run.lines).toEqual(fixture.lines);
-      // Semua skrip berakhir dengan 'keluar' sehingga program selesai.
       expect(run.state.stage).toBe("selesai");
     });
   }

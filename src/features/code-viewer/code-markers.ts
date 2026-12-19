@@ -1,7 +1,3 @@
-/**
- * Penanda simbol penting di perpustakaan.py yang dipakai oleh CodeEditor
- * (id `kode-<simbol>`) dan FileExplorer (daftar outline lompat cepat).
- */
 export const CODE_MARKERS = [
   "KARTU_ADMIN",
   "MAKS_PINJAM",

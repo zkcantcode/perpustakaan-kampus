@@ -14,11 +14,6 @@ interface TerminalWindowProps {
   bodyRef?: RefObject<HTMLDivElement | null>;
 }
 
-/**
- * Bingkai terminal bergaya jendela: tiga kotak kecil, judul mono,
- * badge status opsional, dan aksi opsional (mis. Putar ulang).
- * Isi selalu berasal dari engine/Python, komponen hanya membingkai.
- */
 export function TerminalWindow({
   title,
   badge,

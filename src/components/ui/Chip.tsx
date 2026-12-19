@@ -7,7 +7,6 @@ interface ChipProps {
   className?: string;
 }
 
-/** Chip tag kecil bertepi ink; dipakai untuk meta proyek dan pesan aturan. */
 export function Chip({ children, tone = "lime", className }: ChipProps) {
   return <span className={`chip chip--${tone}${className ? ` ${className}` : ""}`}>{children}</span>;
 }

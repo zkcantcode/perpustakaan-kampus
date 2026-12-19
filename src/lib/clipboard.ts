@@ -1,7 +1,3 @@
-/**
- * Menyalin teks ke clipboard lewat Clipboard API, dengan fallback textarea
- * untuk browser/konteks yang tidak menyediakan clipboard modern.
- */
 export async function copyText(text: string): Promise<boolean> {
   try {
     if (navigator.clipboard && window.isSecureContext) {
@@ -9,7 +5,7 @@ export async function copyText(text: string): Promise<boolean> {
       return true;
     }
   } catch {
-    // Coba fallback di bawah.
+    // Fallback ke textarea di bawah.
   }
 
   const previouslyFocused =
@@ -32,7 +28,6 @@ export async function copyText(text: string): Promise<boolean> {
     return false;
   } finally {
     textarea?.remove();
-    // Kembalikan fokus agar tidak jatuh ke body saat penyalinan gagal.
     previouslyFocused?.focus({ preventScroll: true });
   }
 }

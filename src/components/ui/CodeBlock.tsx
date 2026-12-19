@@ -16,11 +16,6 @@ function plainLines(code: string): HighlightedLine[] {
   return code.split("\n").map((line) => (line === "" ? [] : [{ content: line }]));
 }
 
-/**
- * Blok kode Konsep: header nama file + tombol Salin kotak kecil.
- * Highlight memakai Shiki yang sama dengan Code Viewer; teks kode
- * persis potongan perpustakaan.py dari data section.
- */
 export function CodeBlock({
   code,
   fileName = PROJECT.fileName,
@@ -34,8 +29,7 @@ export function CodeBlock({
   );
   const timerRef = useRef<number | null>(null);
 
-  // Tunda pemuatan Shiki (~261 kB) sampai blok kode mendekati viewport
-  // agar initial load di perangkat mobile tidak terbebani.
+  // Tunda pemuatan Shiki (~261 kB) sampai blok kode mendekati viewport.
   useEffect(() => {
     if (nearViewport) return;
     const node = rootRef.current;

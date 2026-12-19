@@ -65,8 +65,6 @@ export function FlowSection() {
   const [mobileActive, setMobileActive] = useState(0);
   const stepRefs = useRef<Array<HTMLLIElement | null>>([]);
 
-  // Di bawah 900px keempat langkah tampil bertumpuk (selaras dengan CSS).
-  // Listener scroll hanya dipasang pada viewport < 900px agar desktop nol overhead.
   useEffect(() => {
     if (typeof window.matchMedia !== "function") return;
     const desktopQuery = window.matchMedia("(min-width: 900px)");

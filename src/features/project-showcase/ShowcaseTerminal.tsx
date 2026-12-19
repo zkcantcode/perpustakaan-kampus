@@ -3,11 +3,6 @@ import { RotateCcw } from "lucide-react";
 import { initialOutput, runScript } from "../../lib/library-engine";
 import { TerminalWindow } from "../../components/ui/TerminalWindow";
 
-/**
- * Transkrip showcase dijalankan oleh engine yang sama dengan Live Preview:
- * masuk sebagai Naja, cari buku, pinjam satu buku, lihat Pinjaman saya, lalu keluar.
- * Tombol "Putar ulang" memutar kembali baris yang sudah ada tanpa mengubah isinya.
- */
 const SHOWCASE_INPUTS = ["Naja", "1", "dasar", "2", "1", "3", "0", "keluar"];
 const showcase = runScript(SHOWCASE_INPUTS);
 const BANNER_LINES = initialOutput();
@@ -52,7 +47,6 @@ export function ShowcaseTerminal() {
       typeof window.matchMedia === "function" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches
     ) {
-      // Tanpa animasi: transkrip sudah utuh, cukup kembali ke baris pertama.
       return;
     }
     setReplaying(true);

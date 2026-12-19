@@ -43,7 +43,6 @@ export function CodeViewerDialog({
   const copyTimerRef = useRef<number | null>(null);
   const flashTimerRef = useRef<number | null>(null);
 
-  // Source code asli dari public/source/perpustakaan.py, diambil saat viewer pertama dibuka.
   useEffect(() => {
     let cancelled = false;
 
@@ -72,7 +71,6 @@ export function CodeViewerDialog({
     setFetchAttempt((count) => count + 1);
   };
 
-  // Shiki dimuat lazy lewat dynamic import di python-highlighter.
   useEffect(() => {
     if (source === null) return;
     let cancelled = false;

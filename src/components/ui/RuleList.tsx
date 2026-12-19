@@ -17,11 +17,6 @@ interface RuleListProps {
 
 const BADGE_TONES: readonly BadgeTone[] = ["lime", "sky", "pink", "lavender"];
 
-/**
- * Daftar kartu aturan bernomor. Garis vertikal tipis menghubungkan
- * nomor untuk menegaskan bahwa urutan pemeriksaan adalah prioritas.
- * Pesan gagal selalu teks mono di dalam chip, bukan warna semata.
- */
 export function RuleList({ title, intro, rows, ariaLabel }: RuleListProps) {
   return (
     <div className="rule-group">

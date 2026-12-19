@@ -1,7 +1,4 @@
-/**
- * Semua teks yang dicetak program Perpustakaan Kampus.
- * Disalin verbatim dari perpustakaan.py agar engine dan fixture memakai sumber yang sama.
- */
+// Disalin verbatim dari perpustakaan.py.
 export const messages = {
   banner: "\n===== PERPUSTAKAAN KAMPUS =====",
   loginNotFound: "Akun tidak ditemukan. Ketik 'daftar' untuk membuat akun baru.",

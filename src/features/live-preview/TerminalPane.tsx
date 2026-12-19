@@ -70,8 +70,6 @@ export function TerminalPane({
         {entries.map((entry) => (
           <TerminalExchangeView key={entry.id} exchange={entry.exchange} />
         ))}
-        {/* Baris prompt aktif tampil di log seperti terminal asli,
-            termasuk echo ketikan pengguna secara real-time. */}
         {prompt ? (
           <div className="terminal-input-line" aria-hidden="true">
             <span className="terminal-prompt">{prompt}</span>

@@ -37,8 +37,6 @@
     <meta name="twitter:image" content="https://perpuskampus.site/og-image.png?v=2" />
 
     <script>
-      // Tema awal: pilihan tersimpan bila ada, jika tidak mengikuti sistem.
-      // Storage dibaca dengan try/catch dan tidak boleh menghalangi render.
       (function () {
         try {
           var stored = null;
@@ -66,7 +64,6 @@
       })();
     </script>
     <style>
-      /* Pre-hydration skeleton: tampil hanya saat JS belum siap (0ms delay buatan). */
       .boot-sk {
         --sk-bg: #0b0c0e;
         --sk-line: #2a2c32;

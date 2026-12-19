@@ -7,7 +7,6 @@ interface AccordionProps {
   defaultOpen?: boolean;
 }
 
-/** Akordeon ringkasan proyek: ikon plus/minus, animasi tinggi grid halus, ARIA lengkap. */
 export function Accordion({ title, children, defaultOpen = false }: AccordionProps) {
   const [open, setOpen] = useState(defaultOpen);
   const baseId = useId();

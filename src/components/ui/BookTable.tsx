@@ -9,7 +9,6 @@ interface BookTableProps {
   changedIds?: ReadonlySet<number>;
 }
 
-/** Tabel stok buku untuk panel Data di Live Preview. */
 export function BookTable({ books, changedIds }: BookTableProps) {
   return (
     <table className="data-table">

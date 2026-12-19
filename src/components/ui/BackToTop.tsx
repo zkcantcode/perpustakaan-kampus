@@ -4,13 +4,6 @@ import { useMagnetic } from "../../hooks/useMagnetic";
 
 const SHOW_AFTER_PX = 400;
 
-/**
- * Tombol kembali ke atas yang melayang di pojok kanan bawah.
- * Tersembunyi (dan tidak bisa difokuskan) sampai halaman digulir lebih
- * dari 400px, dan bersembunyi lagi saat section penutup terlihat agar
- * tidak menimpa teks footer. Klik mengembalikan ke atas dengan smooth
- * scroll, langsung tanpa animasi bila prefers-reduced-motion aktif.
- */
 export function BackToTop() {
   const [pastThreshold, setPastThreshold] = useState(false);
   const [nearEnd, setNearEnd] = useState(false);

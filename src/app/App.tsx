@@ -27,8 +27,6 @@ export function App() {
   const { mode: themeMode, resolved: resolvedTheme, setMode: setThemeMode } = useTheme();
   const activeSection = useActiveSection(SECTION_IDS);
 
-  // Reveal saat masuk viewport: elemen data-reveal disiapkan lalu dianimasikan
-  // sekali. Pada prefers-reduced-motion tidak ada yang disiapkan (langsung terlihat).
   useEffect(() => {
     if (typeof window.matchMedia === "function") {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -36,7 +34,6 @@ export function App() {
     if (typeof IntersectionObserver === "undefined") return;
     const elements = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
     if (elements.length === 0) return;
-    // Delay bertahap 80ms per elemen dalam induk yang sama.
     const counts = new Map<Element, number>();
     elements.forEach((element) => {
       const parent = element.parentElement ?? element;
@@ -60,8 +57,7 @@ export function App() {
     return () => observer.disconnect();
   }, []);
 
-  // Viewer baru di-mount saat pertama dibuka, lalu tetap ter-mount
-  // agar state Live Preview (sesi engine) bertahan saat modal ditutup/dibuka lagi.
+  // Tetap ter-mount setelah pertama dibuka agar sesi Live Preview bertahan.
   const [viewerMounted, setViewerMounted] = useState(false);
   const [viewerOpen, setViewerOpen] = useState(false);
   const [viewerTab, setViewerTab] = useState<ViewerTab>("live");

@@ -1,9 +1,5 @@
 import { useEffect, useState } from "react";
 
-/**
- * Menentukan section navigasi yang sedang aktif berdasarkan posisi scroll.
- * Tidak memakai hash URL agar halaman tetap tenang saat dimuat.
- */
 export function useActiveSection(ids: readonly string[]): string {
   const [active, setActive] = useState("");
 

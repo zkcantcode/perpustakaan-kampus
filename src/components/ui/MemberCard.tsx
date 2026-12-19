@@ -9,10 +9,6 @@ interface MemberCardProps {
 
 const BADGE_TONES: readonly BadgeTone[] = ["lime", "sky", "pink", "ink", "lavender"];
 
-/**
- * Kartu anggota bergaya kartu indeks: kotak nomor, nama besar,
- * peran dengan aksen, lalu baris NIM mono di kiri dan nomor di kanan.
- */
 export function MemberCard({ member, index }: MemberCardProps) {
   const number = String(index + 1).padStart(2, "0");
   return (

@@ -4,10 +4,6 @@ export interface Member {
   nim: string;
 }
 
-/**
- * Data anggota Kelompok 04 (nama, peran, NIM).
- * Urutan mengikuti daftar anggota kelompok yang terbaru.
- */
 export const MEMBERS: readonly Member[] = [
   { nama: "Naja Syakira", peran: "Ketua Kelompok", nim: "260306014" },
   { nama: "Septriana Ramadhani", peran: "Anggota Kelompok", nim: "260306041" },

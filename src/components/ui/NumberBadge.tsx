@@ -6,7 +6,6 @@ interface NumberBadgeProps {
   className?: string;
 }
 
-/** Kotak nomor mono bertepi ink. */
 export function NumberBadge({ children, tone = "lime", className }: NumberBadgeProps) {
   return (
     <span

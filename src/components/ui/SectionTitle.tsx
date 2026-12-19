@@ -9,11 +9,6 @@ interface SectionTitleProps {
   className?: string;
 }
 
-/**
- * Satu elemen heading dengan dua baris tetap: baris pertama warna teks,
- * baris kedua aksen. `--chars` (panjang baris terpanjang) dipakai CSS
- * untuk menghitung ukuran fluid dari lebar kontainer pada 640px ke atas.
- */
 export function SectionTitle({
   id,
   lines,

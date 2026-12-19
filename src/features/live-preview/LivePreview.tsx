@@ -17,10 +17,6 @@ function prefersReducedMotion(): boolean {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-/**
- * Live Preview: UI hanya merender output engine murni dan meneruskan input.
- * Tidak ada data yang disimpan ke storage; memuat ulang halaman mengembalikan seed.
- */
 export function LivePreview() {
   const [session, setSession] = useState<SessionState>(() => createSession());
   const [entries, setEntries] = useState<TranscriptEntry[]>([]);

@@ -1,10 +1,5 @@
 import { useEffect, useRef } from "react";
 
-/**
- * Tarikan magnetik mikro (±maxPx) mengikuti kursor pada perangkat desktop
- * (pointer fine) tanpa memicu re-render React. Otomatis nonaktif pada
- * perangkat sentuh dan prefers-reduced-motion.
- */
 export function useMagnetic<T extends HTMLElement>(maxPx = 3.5) {
   const ref = useRef<T>(null);
 

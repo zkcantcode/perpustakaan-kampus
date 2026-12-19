@@ -32,15 +32,6 @@ interface LaneState {
 const BASE_SPEED = 56;
 const MAX_REPS = 6;
 
-/**
- * Marquee satu lane bergaya Swiss Cell Ticker:
- * - Kecepatan & arah bereaksi terhadap scroll (pegas kemiringan halus).
- * - Mendukung drag/scrub langsung (mouse & sentuhan horizontal) dengan momentum inersia.
- * - Sel di tengah / di-hover mendapat kurung sudut aksen, color-roll per huruf,
- *   dan klik singkat pada sel menggulir ke section terkait.
- * - Loop rAF hanya berjalan saat terlihat di viewport (IntersectionObserver).
- * - Pada prefers-reduced-motion: tampil statis satu baris rapi tanpa gerak.
- */
 export function CellTicker({ items }: CellTickerProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const draggedDistanceRef = useRef(0);
@@ -110,7 +101,6 @@ export function CellTicker({ items }: CellTickerProps) {
     let amplitude = 0;
     let phase = 0;
 
-    // State drag/scrub + inersia horizontal.
     let pointerDown = false;
     let dragging = false;
     let activePointerId = -1;
@@ -164,7 +154,6 @@ export function CellTicker({ items }: CellTickerProps) {
 
       if (!dragging) {
         if (event.pointerType === "touch") {
-          // Biarkan scroll vertikal berjalan alami; aktifkan drag hanya bila horizontal.
           if (Math.abs(totalDy) > Math.abs(totalDx) + 6) {
             pointerDown = false;
             return;

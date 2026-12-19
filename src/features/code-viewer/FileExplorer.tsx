@@ -8,7 +8,6 @@ interface FileExplorerProps {
   disabled?: boolean;
 }
 
-/** Program asli hanya satu file; outline simbol memudahkan lompat ke fungsi penting. */
 export function FileExplorer({ activeSymbol, onJumpToSymbol, disabled }: FileExplorerProps) {
   return (
     <nav className="file-explorer" aria-label="Berkas proyek dan simbol penting">

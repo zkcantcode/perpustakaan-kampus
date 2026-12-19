@@ -1,9 +1,3 @@
-/*
- * Motion Swiss: presisi dan singkat.
- * Reveal hero dari masker, reveal scroll sekali, transisi dialog/tab/stepper.
- * Semua animasi dimatikan pada prefers-reduced-motion.
- */
-
 /* ---------- Reveal scroll (IntersectionObserver di App) ---------- */
 
 .reveal-armed {
@@ -19,8 +13,6 @@
     transform 420ms var(--ease-kinetic);
 }
 
-/* Section heading & closing head: judul dua baris naik dari mask,
-   kotak eyebrow berputar singkat, dan garis pemisah tergambar kiri -> kanan. */
 .section-heading.reveal-armed,
 .closing-head.reveal-armed {
   opacity: 1;
@@ -102,7 +94,6 @@
   transition: transform 620ms var(--ease-kinetic) 90ms;
 }
 
-/* Staggered cascade untuk kartu anggota dan baris aturan saat grid masuk viewport. */
 @keyframes card-cascade-in {
   from {
     opacity: 0;
@@ -418,8 +409,6 @@
 .showcase-terminal--replaying .showcase-replay svg {
   animation: replay-spin 900ms linear infinite;
 }
-
-/* ---------- Ripple kursor & sentuhan ---------- */
 
 /* ---------- Cell ticker ---------- */
 

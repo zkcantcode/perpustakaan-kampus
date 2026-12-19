@@ -10,7 +10,6 @@ interface CodeEditorProps {
   flashedSymbol?: string | null;
 }
 
-/** Pola baris realistis untuk skeleton editor Python (indentasi & lebar bervariasi). */
 const SKELETON_ROWS: readonly { indent: number; width: string }[] = [
   { indent: 0, width: "26%" },
   { indent: 0, width: "38%" },

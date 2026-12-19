@@ -5,9 +5,6 @@ type SurfaceTone = "dark" | "light";
 const INTERACTIVE_SELECTOR =
   'a, button, input, textarea, select, [role="tab"], .logic-token, .ticker-cell--link';
 
-/**
- * Mengurai string warna CSS rgb/rgba ke [r, g, b, a].
- */
 function parseColor(value: string): [number, number, number, number] | null {
   if (!value || value === "transparent") return null;
   const match = value.match(/[\d.]+/g);
@@ -16,10 +13,6 @@ function parseColor(value: string): [number, number, number, number] | null {
   return [r, g, b, a];
 }
 
-/**
- * Mengecek apakah pseudo-element ::before sedang aktif menutupi latar elemen
- * (mis. efek shutter fill pada tombol .btn-solid/.btn-outline/.header-live).
- */
 function isPseudoFillingElement(style: CSSStyleDeclaration): boolean {
   if (!style.content || style.content === "none" || style.content === "normal") {
     return false;
@@ -37,11 +30,6 @@ function isPseudoFillingElement(style: CSSStyleDeclaration): boolean {
   return scaleX >= 0.45 && scaleY >= 0.45;
 }
 
-/**
- * Menghitung luminansi relatif permukaan aktual di titik (x, y),
- * memperhitungkan tumpukan latar transparan maupun pseudo-element ::before
- * agar warna kursor & touch ripple selalu kontras di atas permukaan mana pun.
- */
 function sampleLuminance(
   x: number,
   y: number,
@@ -57,7 +45,6 @@ function sampleLuminance(
   while (node && node !== document.body && node !== document.documentElement) {
     const computed = window.getComputedStyle(node);
 
-    // Periksa pseudo-element ::before (shutter fill tombol yang sedang aktif di desktop).
     if (
       checkPseudo &&
       node.matches(".btn-solid, .btn-outline, .header-live") &&
@@ -107,16 +94,6 @@ function sampleLuminance(
   );
 }
 
-/**
- * Efek kursor desktop (frame-rate independent) dan efek sentuhan mobile.
- * - Desktop: dot + ring persegi Swiss mengikuti pointer halus di 60–144Hz,
- *   bermorph saat hover/press, dan otomatis berbalik warna (putih/hitam)
- *   mengikuti luminansi permukaan aktual di bawah kursor (termasuk ::before shutter
- *   dan perubahan tema).
- * - Mobile / Touch: burst kotak ganda yang kontras secara dinamis terhadap
- *   permukaan di titik sentuh.
- * Nonaktif otomatis pada prefers-reduced-motion.
- */
 export function CursorEffect() {
   const dotRef = useRef<HTMLSpanElement>(null);
   const ringRef = useRef<HTMLSpanElement>(null);
@@ -196,7 +173,6 @@ export function CursorEffect() {
     ) => {
       if (!layer) return;
 
-      // Batasi node burst aktif agar tap cepat beruntun tetap 60fps di mobile.
       const existingRipples = layer.querySelectorAll(".cursor-ripple");
       if (existingRipples.length >= 4) {
         existingRipples[0]?.remove();
@@ -284,7 +260,6 @@ export function CursorEffect() {
         event.clientX - lastTouchRipple.startX,
         event.clientY - lastTouchRipple.startY,
       );
-      // Jika jari mulai menggeser/scroll, redam burst agar tidak mengganggu gestur gulir.
       if (dist > 10) {
         lastTouchRipple.outer.classList.add("cursor-ripple--muted");
         lastTouchRipple.inner.classList.add("cursor-ripple--muted");
@@ -328,7 +303,6 @@ export function CursorEffect() {
       }
     };
 
-    // Segera perbarui sampel warna saat tema dokumen berubah tanpa perlu menggerakkan mouse.
     const themeObserver = new MutationObserver(() => {
       if (visible) {
         syncSurfaceAt(targetX, targetY);

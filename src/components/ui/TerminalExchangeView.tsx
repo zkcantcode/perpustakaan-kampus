@@ -8,7 +8,6 @@ interface TerminalExchangeViewProps {
   startIndex?: number;
 }
 
-/** Menampilkan satu pertukaran terminal: prompt, input yang diketik, lalu keluaran program. */
 export function TerminalExchangeView({
   exchange,
   showPrompt = true,

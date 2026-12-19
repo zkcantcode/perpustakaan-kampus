@@ -19,7 +19,7 @@ function readStoredMode(): ThemeMode {
       return stored;
     }
   } catch {
-    // localStorage tidak tersedia (mis. mode privat); lanjutkan dengan sistem.
+    return "system";
   }
   return "system";
 }
@@ -36,11 +36,6 @@ function applyThemeToDocument(resolved: ResolvedTheme) {
   }
 }
 
-/**
- * Tema mengikuti prefers-color-scheme pada kunjungan pertama.
- * Pilihan manual diterapkan sinkron sebelum paint agar bebas delay di mobile,
- * dan disimpan ke localStorage dengan try/catch.
- */
 export function useTheme() {
   const [mode, setModeState] = useState<ThemeMode>(() =>
     typeof window === "undefined" ? "system" : readStoredMode(),
@@ -70,7 +65,7 @@ export function useTheme() {
       try {
         window.localStorage.setItem(THEME_STORAGE_KEY, nextMode);
       } catch {
-        // Abaikan: tema tetap berfungsi untuk sesi halaman ini.
+        // Storage diblokir; tema tetap aktif untuk sesi ini.
       }
     },
     [systemDark],

@@ -72,7 +72,6 @@ function chipsForStage(session: SessionState): QuickChip[] {
   }
 }
 
-/** Chip yang mengisi dan mengirim teks lewat jalur yang sama dengan input manual. */
 export function QuickActions({ session, onSend }: QuickActionsProps) {
   const chips = chipsForStage(session);
   if (chips.length === 0) return null;

@@ -45,8 +45,6 @@
     box-sizing: border-box;
   }
 
-  /* Transisi tema ringan hanya pada shell utama (bukan ribuan node *),
-     dan instan pada perangkat sentuh agar ganti tema bebas delay di mobile. */
   @media (hover: hover) and (pointer: fine) {
     body,
     .site-header {
@@ -57,8 +55,6 @@
     }
   }
 
-  /* Scrollbar elemen internal (terminal, daftar, kode, dst.) disembunyikan;
-     scrollbar halaman utama tetap tampil sebagai custom scrollbar di bawah. */
   *,
   *::before,
   *::after {
@@ -290,11 +286,6 @@
   text-transform: uppercase;
 }
 
-/*
- * Judul dua baris. Di bawah 640px baris boleh membungkus (balance),
- * mulai 640px tiap baris nowrap dan ukuran mengikuti lebar kontainer.
- * `--chars` diisi panjang baris terpanjang oleh komponen SectionTitle.
- */
 .section-title {
   --title-fit: 1.42;
   max-width: 100%;
@@ -402,8 +393,6 @@
 .eyebrow__group > :nth-child(2) {
   color: var(--muted);
 }
-
-/* Eyebrow penutup memakai warna teks normal di atas latar sistem. */
 
 .section-heading {
   position: relative;
@@ -701,7 +690,6 @@
   flex: none;
 }
 
-/* Ikon wordmark berganti mengikuti tema (dirender dua varian). */
 .wordmark__icon {
   width: 32px;
   height: 32px;
@@ -961,8 +949,6 @@
   }
 }
 
-/* Mobile: rapatkan sel toggle/menu agar wordmark besar dan gutter kiri
-   tetap muat tanpa tumpang tindih hingga lebar 320px. */
 @media (max-width: 479px) {
   .header-cell--toggle,
   .header-cell--menu {
@@ -1198,7 +1184,6 @@
   }
 }
 
-/* Dua kolom sama lebar + satu tombol selebar dua kolom. */
 .hero-actions {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1235,7 +1220,6 @@
   }
 }
 
-/* Di bawah 400px dua kolom membuat teks tombol terbungkus: tumpuk penuh. */
 @media (max-width: 399px) {
   .hero-actions {
     grid-template-columns: minmax(0, 1fr);
@@ -1445,7 +1429,6 @@
   border-bottom: 0;
 }
 
-/* Scanner beam vertikal + halo aksen tipis mengikuti penunjuk saat hover di lane. */
 .cell-ticker .ticker-lane::before {
   content: "";
   position: absolute;
@@ -1522,7 +1505,6 @@
   }
 }
 
-/* Kurung sudut aksen pada sel yang sedang di tengah / di-hover. */
 .ticker-cell::before {
   --corner: linear-gradient(var(--ticker-x), var(--ticker-x));
   content: "";
@@ -1608,7 +1590,6 @@
   transition: color 240ms ease;
 }
 
-/* Ring progres conic mengikuti posisi sel melintasi lane. */
 .ticker-icon::before {
   content: "";
   position: absolute;
@@ -1991,7 +1972,6 @@
   color: var(--on-accent);
 }
 
-/* Di 320px dua kolom tidak cukup untuk label "Kembalikan". */
 @media (max-width: 359px) {
   .flow-mobile-nav {
     grid-template-columns: minmax(0, 1fr);
@@ -2009,7 +1989,6 @@
   min-width: 0;
 }
 
-/* Rel timeline vertikal di mobile yang terisi sesuai langkah aktif saat scroll. */
 .flow-steps-mobile::before,
 .flow-steps-mobile::after {
   content: "";
@@ -3300,7 +3279,6 @@
   color: var(--bg);
 }
 
-/* Mode terang + hover di atas permukaan gelap: border putih agar tetap terlihat. */
 :root[data-theme="light"] .cursor-layer[data-surface="dark"] ~ .back-to-top:hover {
   border-color: #ffffff;
   box-shadow: 0 0 0 1px #0d0e11;
@@ -3334,8 +3312,6 @@
   line-height: 1.6;
 }
 
-/* Mobile: catatan dibuat-untuk berada di bawah baris kelompok.
-   Desktop: kelompok di kiri, catatan di kanan (DOM order tetap alami). */
 .site-footer__note {
   flex: 1 1 100%;
   font-weight: 700;
@@ -4498,7 +4474,6 @@
   opacity: 1;
 }
 
-/* Warna kursor mengikuti permukaan aktual di bawah pointer/sentuhan (JS). */
 .cursor-layer {
   --cursor-color: #ffffff;
   --cursor-accent: #6fe3ff;

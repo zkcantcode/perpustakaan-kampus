@@ -42,7 +42,6 @@ export interface ScriptRun {
   exchanges: Exchange[];
 }
 
-/** Memecah string yang dicetak print() menjadi baris-baris terminal. */
 export function flattenLines(lines: readonly string[]): string[] {
   return lines.flatMap((line) => line.split("\n"));
 }
@@ -51,7 +50,6 @@ export function initialOutput(): string[] {
   return flattenLines([messages.banner]);
 }
 
-/** State awal, dibuat dari seed. Tidak pernah menyentuh DOM atau storage. */
 export function createSession(): SessionState {
   const namaLengkap: Record<string, string> = {};
   const namaPanggilan: Record<string, string> = {};
@@ -116,7 +114,6 @@ export function getPrompt(state: SessionState): string | null {
   }
 }
 
-/** Meniru cari_kartu(): ID kartu (tanpa peka huruf), nama lengkap, atau nama panggilan. */
 export function findCard(
   masukan: string,
   namaLengkap: Record<string, string>,
@@ -152,7 +149,6 @@ function center4(value: string): string {
   return " ".repeat(left) + value + " ".repeat(padding - left);
 }
 
-/** Meniru tampilkan_buku(): tabel teks dengan lebar kolom mengikuti judul terpanjang. */
 export function formatBookTable(
   ids: readonly number[],
   judulBuku: readonly string[],
@@ -265,7 +261,6 @@ function backToLogin(state: SessionState, output: readonly string[]): StepResult
   };
 }
 
-/** Memproses satu baris input. Fungsi murni: tidak mengubah state lama. */
 export function step(prevState: SessionState, input: string): StepResult {
   const state = cloneState(prevState);
 
@@ -472,7 +467,6 @@ export function step(prevState: SessionState, input: string): StepResult {
   }
 }
 
-/** Menjalankan deretan input dari state awal. Dipakai UI (showcase) dan test. */
 export function runScript(inputs: readonly string[]): ScriptRun {
   let state = createSession();
   const lines = initialOutput();

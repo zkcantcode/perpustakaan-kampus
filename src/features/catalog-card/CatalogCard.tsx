@@ -13,10 +13,6 @@ const tableLines = formatBookTable(
   seed.stokBuku,
 );
 
-/**
- * Mockup terminal hero: panel datar bergaris 1px tanpa bayangan dan tanpa miring.
- * Isi tabel dihasilkan oleh formatBookTable yang sama dengan Live Preview.
- */
 export function CatalogCard() {
   return (
     <figure className="catalog-wrap">

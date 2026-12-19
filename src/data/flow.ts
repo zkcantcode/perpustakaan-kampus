@@ -1,9 +1,5 @@
 import { runScript, type Exchange } from "../lib/library-engine";
 
-/**
- * Cuplikan Cara kerja diambil dari engine yang sama dengan Live Preview.
- * Satu sesi: masuk sebagai Naja, cari "dasar", pinjam buku 1, lalu kembalikan.
- */
 const FLOW_SCRIPT = ["Naja", "1", "dasar", "2", "1", "4", "1", "0", "keluar"];
 const flowRun = runScript(FLOW_SCRIPT);
 const exchanges = flowRun.exchanges;

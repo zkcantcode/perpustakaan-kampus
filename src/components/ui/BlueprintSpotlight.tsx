@@ -6,11 +6,6 @@ function supportsDesktopSpotlight(): boolean {
   return window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 }
 
-/**
- * Spotlight grid arsitektural tipis yang mengikuti kursor pada desktop
- * (pointer fine) tanpa memicu re-render React. Tidak dirender sama sekali
- * pada perangkat sentuh/mobile dan prefers-reduced-motion.
- */
 export function BlueprintSpotlight() {
   const ref = useRef<HTMLDivElement>(null);
   const [enabled] = useState<boolean>(supportsDesktopSpotlight);

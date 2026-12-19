@@ -12,12 +12,7 @@ interface SiteHeaderProps {
   onOpenLivePreview: () => void;
 }
 
-/**
- * Header baris kotak 56px: logo + nama web di kiri; di kanan berurutan
- * nav (>=900px), toggle tema, tombol Live Preview, dan menu mobile.
- * Panel menu mobile + scrim dirender sebagai sibling dari <header> agar
- * backdrop-filter pada panel tidak terisolasi oleh backdrop root header.
- */
+// Panel & scrim dirender sebagai sibling <header> agar backdrop-filter tidak terisolasi oleh backdrop root header.
 export function SiteHeader({
   activeSection,
   themeMode,
@@ -33,7 +28,6 @@ export function SiteHeader({
   const progressRef = useRef<HTMLDivElement>(null);
   const hasToggledRef = useRef(false);
 
-  // Garis progres baca 2px di tepi bawah header (tinggi scroll di-cache agar bebas reflow saat scroll).
   useEffect(() => {
     const bar = progressRef.current;
     if (!bar) return;
@@ -70,7 +64,6 @@ export function SiteHeader({
     };
   }, []);
 
-  // Tutup otomatis saat viewport membesar melewati breakpoint desktop (900px).
   useEffect(() => {
     if (typeof window.matchMedia !== "function") return;
     const media = window.matchMedia("(min-width: 900px)");
@@ -81,7 +74,6 @@ export function SiteHeader({
     return () => media.removeEventListener("change", handleChange);
   }, []);
 
-  // Pastikan panel tertutup tidak bisa difokus atau dibaca screen reader.
   useEffect(() => {
     const panel = panelRef.current;
     if (panel) {
@@ -89,7 +81,6 @@ export function SiteHeader({
     }
   }, [menuOpen]);
 
-  // Terapkan will-change hanya selama animasi buka/tutup berlangsung (bukan saat mount awal).
   useEffect(() => {
     if (!hasToggledRef.current) {
       hasToggledRef.current = true;
@@ -131,7 +122,6 @@ export function SiteHeader({
     };
   }, [menuOpen]);
 
-  // Tutup saat klik/ketuk di luar panel (pointerdown) atau tekan Escape.
   useEffect(() => {
     if (!menuOpen) return;
 
@@ -165,8 +155,7 @@ export function SiteHeader({
       if (menuButtonRef.current?.contains(target)) return;
       if (themeCellRef.current?.contains(target)) return;
 
-      // Jika ketukan jatuh di scrim (area konten), cegah klik lanjutan memicu
-      // elemen di bawah scrim (mis. tombol Hero) saat scrim langsung tertutup.
+      // Cegah klik lanjutan memicu elemen di bawah scrim saat menutup.
       if (scrimRef.current?.contains(target)) {
         suppressClickActive = true;
         document.addEventListener("click", swallowFollowUpClick, true);

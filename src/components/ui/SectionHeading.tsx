@@ -11,7 +11,6 @@ interface SectionHeadingProps {
   className?: string;
 }
 
-/** Heading section editorial: label bersama, judul dua baris, intro stacked. */
 export function SectionHeading({ id, nomor, label, lines, intro, className }: SectionHeadingProps) {
   const classes = ["section-heading", "sh", className ?? ""].filter(Boolean).join(" ");
 

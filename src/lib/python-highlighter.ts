@@ -5,13 +5,7 @@ export interface HighlightToken {
 
 export type HighlightedLine = HighlightToken[];
 
-/**
- * Tema Shiki kustom yang menyatu dengan palet Swiss: latar kode gelap
- * permanen, komentar abu-abu muted, keyword/string/angka memakai aksen,
- * sisanya tinta terang. Permukaan kode selalu gelap di kedua tema.
- * Aturan diurutkan dari scope umum ke khusus agar komentar dan string
- * tidak tertimpa warna tanda baca.
- */
+// Scope diurutkan dari umum ke khusus agar komentar & string tidak tertimpa.
 const KATALOG_THEME = {
   name: "katalog-dark",
   type: "dark" as const,
@@ -109,7 +103,6 @@ function getCore(): Promise<HighlighterCore> {
   return corePromise;
 }
 
-/** Memuat Shiki secara lazy saat Code Viewer pertama kali dibuka. */
 export async function highlightPython(code: string): Promise<HighlightedLine[]> {
   const highlighter = await getCore();
   const result = highlighter.codeToTokens(code, {

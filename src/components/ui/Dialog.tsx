@@ -18,12 +18,6 @@ const FOCUSABLE_SELECTOR = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(", ");
 
-/**
- * Modal generik: tutup lewat tombol/Escape/backdrop, kunci scroll body,
- * jebakan fokus di dalam panel, dan kembalikan fokus ke pemicu saat ditutup.
- * Overlay tetap ter-mount setelah pertama dibuka agar state di dalamnya
- * (sesi Live Preview) tidak hilang saat modal ditutup.
- */
 export function Dialog({ open, onClose, labelledBy, panelClassName, children }: DialogProps) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);

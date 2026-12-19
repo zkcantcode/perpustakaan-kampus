@@ -8,7 +8,6 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   children: ReactNode;
 }
 
-/** Varian Swiss: solid, outline, ghost (tautan). Primary/secondary/link lama dipetakan. */
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
   solid: "btn-solid",
   primary: "btn-solid",

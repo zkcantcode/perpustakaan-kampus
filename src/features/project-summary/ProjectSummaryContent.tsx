@@ -1,7 +1,6 @@
 import { KARTU_ADMIN, MAKS_PINJAM } from "../../data/library-seed";
 import { messages } from "../../data/messages";
 
-/** Isi ringkasan proyek yang dirender di dalam Accordion section Proyek. */
 export function ProjectSummaryContent() {
   return (
     <>
