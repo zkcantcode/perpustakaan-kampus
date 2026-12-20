@@ -611,7 +611,7 @@
 .wordmark__icon {
   width: 30px;
   height: 30px;
-  border-radius: var(--radius-sm);
+  border-radius: 0;
 }
 
 .wordmark__text {

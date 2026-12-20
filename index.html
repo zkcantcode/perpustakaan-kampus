@@ -10,7 +10,7 @@
     />
     <meta name="author" content="Kelompok 04" />
     <meta name="theme-color" content="#0b1020" />
-    <link id="favicon" rel="icon" type="image/webp" href="/icon-light.webp" />
+    <link id="favicon" rel="icon" type="image/webp" href="/modern/icon-light.webp" />
     <link rel="canonical" href="https://modern.perpuskampus.site/" />
 
     <meta property="og:type" content="website" />
@@ -57,7 +57,7 @@
           var themeMeta = document.querySelector('meta[name="theme-color"]');
           if (themeMeta) themeMeta.setAttribute("content", dark ? "#0b1020" : "#eef2f7");
           var favicon = document.getElementById("favicon");
-          if (favicon) favicon.href = dark ? "/icon-dark.webp" : "/icon-light.webp";
+          if (favicon) favicon.href = dark ? "/modern/icon-dark.webp" : "/modern/icon-light.webp";
         } catch (error) {
           document.documentElement.dataset.theme = "light";
         }

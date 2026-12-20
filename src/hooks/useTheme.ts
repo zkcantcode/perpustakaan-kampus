@@ -32,7 +32,7 @@ function applyThemeToDocument(resolved: ResolvedTheme) {
   }
   const favicon = document.getElementById("favicon") as HTMLLinkElement | null;
   if (favicon) {
-    favicon.href = resolved === "dark" ? "/icon-dark.webp" : "/icon-light.webp";
+    favicon.href = resolved === "dark" ? "/modern/icon-dark.webp" : "/modern/icon-light.webp";
   }
 }
 

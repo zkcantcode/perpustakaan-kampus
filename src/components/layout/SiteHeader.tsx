@@ -195,7 +195,7 @@ export function SiteHeader({
           >
             <img
               className="wordmark__icon wordmark__icon--light"
-              src="/icon-light.webp"
+              src="/modern/icon-light.webp"
               alt=""
               width={32}
               height={32}
@@ -203,7 +203,7 @@ export function SiteHeader({
             />
             <img
               className="wordmark__icon wordmark__icon--dark"
-              src="/icon-dark.webp"
+              src="/modern/icon-dark.webp"
               alt=""
               width={32}
               height={32}
