@@ -160,6 +160,7 @@
 .project-info,
 .member-card,
 .closing-head,
+.edition-banner,
 .site-footer,
 .hero-ticker {
   position: relative;
@@ -181,6 +182,7 @@
   .project-info,
   .member-card,
   .closing-head,
+  .edition-banner,
   .site-footer,
   .hero-ticker,
   .site-header {
@@ -197,7 +199,8 @@
 .concept-row,
 .project-info,
 .member-card,
-.closing-head {
+.closing-head,
+.edition-banner {
   overflow: hidden;
 }
 
@@ -209,7 +212,8 @@
 .concept-row::before,
 .project-info::before,
 .member-card::before,
-.closing-head::before {
+.closing-head::before,
+.edition-banner::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -235,7 +239,8 @@
   .concept-row:hover::before,
   .project-info:hover::before,
   .member-card:hover::before,
-  .closing-head:hover::before {
+  .closing-head:hover::before,
+  .edition-banner:hover::before {
     opacity: 1;
   }
 }
@@ -248,7 +253,8 @@
 .concept-row > *,
 .project-info > *,
 .member-card > *,
-.closing-head > * {
+.closing-head > *,
+.edition-banner > * {
   position: relative;
   z-index: 1;
 }
@@ -1756,6 +1762,56 @@
   font-weight: 500;
 }
 
+.edition-banner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  margin-top: 1.25rem;
+  border-radius: var(--radius-2xl);
+  padding: clamp(1.25rem, 1rem + 1.4vw, 2rem);
+}
+
+@media (min-width: 860px) {
+  .edition-banner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+}
+
+.edition-banner__copy {
+  min-width: 0;
+  max-width: 60ch;
+}
+
+.edition-banner__title {
+  margin-top: 0.9rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1rem + 1.1vw, 1.75rem);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: var(--ink);
+}
+
+.edition-banner__desc {
+  margin-top: 0.55rem;
+  color: var(--muted);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.edition-banner__action {
+  flex: none;
+}
+
+@media (max-width: 639px) {
+  .edition-banner__action .btn {
+    width: 100%;
+  }
+}
+
 /* ---------- Back to Top (Fluent Floating Button) ---------- */
 
 .back-to-top {
@@ -2574,6 +2630,7 @@
   .project-info,
   .member-card,
   .closing-head,
+  .edition-banner,
   .site-footer,
   .hero-ticker,
   .catalog-card,
@@ -2601,6 +2658,7 @@
   .project-info,
   .member-card,
   .closing-head,
+  .edition-banner,
   .site-footer,
   .hero-ticker {
     background: var(--acrylic-mobile-bg);
@@ -2614,7 +2672,8 @@
   .concept-row::before,
   .project-info::before,
   .member-card::before,
-  .closing-head::before {
+  .closing-head::before,
+  .edition-banner::before {
     display: none;
   }
 
@@ -2657,6 +2716,7 @@
 :root[data-perf="lite"] .project-info,
 :root[data-perf="lite"] .member-card,
 :root[data-perf="lite"] .closing-head,
+:root[data-perf="lite"] .edition-banner,
 :root[data-perf="lite"] .site-footer,
 :root[data-perf="lite"] .hero-ticker,
 :root[data-perf="lite"] .catalog-card,
@@ -2684,6 +2744,7 @@
 :root[data-perf="lite"] .project-info,
 :root[data-perf="lite"] .member-card,
 :root[data-perf="lite"] .closing-head,
+:root[data-perf="lite"] .edition-banner,
 :root[data-perf="lite"] .site-footer,
 :root[data-perf="lite"] .hero-ticker {
   background: var(--acrylic-mobile-bg);

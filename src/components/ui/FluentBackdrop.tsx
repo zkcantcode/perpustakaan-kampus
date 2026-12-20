@@ -11,6 +11,7 @@ const REVEAL_SELECTOR = [
   ".project-info",
   ".member-card",
   ".closing-head",
+  ".edition-banner",
 ].join(", ");
 
 interface NavigatorWithPerf extends Navigator {
