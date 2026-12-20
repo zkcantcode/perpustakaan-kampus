@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Check, ChevronDown, Copy } from "lucide-react";
+import { Check, ChevronDown, ChevronRight, Copy, GitBranch, Play } from "lucide-react";
 import { Button } from "../../components/ui/Button";
 import { Dialog } from "../../components/ui/Dialog";
 import { PROJECT } from "../../data/project";
@@ -13,6 +13,7 @@ import { LivePreview } from "../live-preview/LivePreview";
 interface CodeViewerDialogProps {
   open: boolean;
   activeTab: ViewerTab;
+  originElement?: HTMLElement | null;
   onTabChange: (tab: ViewerTab) => void;
   onClose: () => void;
 }
@@ -29,6 +30,7 @@ function plainLines(code: string): HighlightedLine[] {
 export function CodeViewerDialog({
   open,
   activeTab,
+  originElement,
   onTabChange,
   onClose,
 }: CodeViewerDialogProps) {
@@ -147,6 +149,7 @@ export function CodeViewerDialog({
     <Dialog
       open={open}
       onClose={onClose}
+      originElement={originElement}
       labelledBy="code-viewer-title"
       panelClassName="dialog-panel--viewer"
     >
@@ -208,7 +211,12 @@ export function CodeViewerDialog({
 
             <div className="viewer-workspace">
               <div className="viewer-toolbar">
-                <span className="viewer-filename">{PROJECT.fileName}</span>
+                <div className="viewer-tab-pill">
+                  <span className="file-badge" aria-hidden="true">
+                    PY
+                  </span>
+                  <span className="viewer-filename">{PROJECT.fileName}</span>
+                </div>
                 <div className="viewer-toolbar__actions">
                   <span className="sr-only" role="status" aria-live="polite">
                     {copyState === "copied" ? "Kode tersalin" : ""}
@@ -222,15 +230,35 @@ export function CodeViewerDialog({
                   >
                     <span className="copy-morph copy-morph--md" aria-hidden="true">
                       <span className="copy-morph__icon copy-morph__icon--copy">
-                        <Copy size={15} strokeWidth={1.75} />
+                        <Copy size={14} strokeWidth={1.85} />
                       </span>
                       <span className="copy-morph__icon copy-morph__icon--check">
-                        <Check size={15} strokeWidth={2.2} />
+                        <Check size={14} strokeWidth={2.2} />
                       </span>
                     </span>
                     {copyState === "copied" ? "Tersalin" : "Salin kode"}
                   </Button>
+                  <button
+                    type="button"
+                    className="viewer-run-btn"
+                    onClick={() => onTabChange("live")}
+                  >
+                    <Play size={12} fill="currentColor" aria-hidden="true" />
+                    <span>Jalankan</span>
+                  </button>
                 </div>
+              </div>
+
+              <div className="viewer-breadcrumbs" aria-hidden="true">
+                <span>perpustakaan-kampus</span>
+                <ChevronRight size={12} strokeWidth={2} />
+                <span className="viewer-breadcrumbs__current">{PROJECT.fileName}</span>
+                {activeSymbol ? (
+                  <>
+                    <ChevronRight size={12} strokeWidth={2} />
+                    <span className="viewer-breadcrumbs__symbol">{activeSymbol}</span>
+                  </>
+                ) : null}
               </div>
 
               {copyState === "error" ? (
@@ -259,6 +287,26 @@ export function CodeViewerDialog({
           <LivePreview />
         </div>
       </div>
+
+      <footer className="ide-statusbar" aria-hidden="true">
+        <div className="ide-statusbar__left">
+          <span className="ide-statusbar__branch">
+            <GitBranch size={11} strokeWidth={2} />
+            main
+          </span>
+          <span className="ide-statusbar__ok">
+            <Check size={11} strokeWidth={2.4} />
+            {PROJECT.fileName}
+          </span>
+          <span className="ide-statusbar__badge">Kelompok {PROJECT.group}</span>
+        </div>
+        <div className="ide-statusbar__right">
+          {lines ? <span>{lines.length} baris</span> : null}
+          <span className="ide-statusbar__hide-sm">Spaces: 4</span>
+          <span className="ide-statusbar__hide-sm">UTF-8</span>
+          <span className="ide-statusbar__lang">Python 3</span>
+        </div>
+      </footer>
     </Dialog>
   );
 }

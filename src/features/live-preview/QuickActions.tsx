@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { KARTU_ADMIN } from "../../data/library-seed";
 import type { SessionState } from "../../lib/library-engine";
 
@@ -80,9 +81,10 @@ export function QuickActions({ session, onSend }: QuickActionsProps) {
     <div className="quick-actions" role="group" aria-label="Aksi cepat">
       {chips.map((chip, index) => (
         <button
-          key={`${chip.value}-${index}`}
+          key={`${session.stage}-${chip.value}-${index}`}
           type="button"
           className="quick-chip"
+          style={{ "--chip-i": index } as CSSProperties}
           onClick={() => onSend(chip.value)}
         >
           {chip.value !== "" ? (

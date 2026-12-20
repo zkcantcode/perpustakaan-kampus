@@ -1,4 +1,4 @@
-import { Code, Eye, X } from "lucide-react";
+import { Code, Eye, Terminal, X } from "lucide-react";
 import type { KeyboardEvent } from "react";
 
 export type ViewerTab = "kode" | "live";
@@ -36,9 +36,14 @@ export function CodeViewerHeader({
 
   return (
     <header className="dialog-header">
-      <h2 id={titleId} className="dialog-title">
-        Perpustakaan Kampus
-      </h2>
+      <div className="dialog-brand">
+        <span className="dialog-brand__icon" aria-hidden="true">
+          <Terminal size={14} strokeWidth={2.3} />
+        </span>
+        <h2 id={titleId} className="dialog-title">
+          Perpustakaan Kampus
+        </h2>
+      </div>
 
       <div
         className="dialog-tabs"
@@ -61,9 +66,9 @@ export function CodeViewerHeader({
             onKeyDown={(event) => handleTabKeyDown(event, index)}
           >
             {tab.id === "kode" ? (
-              <Code size={16} strokeWidth={1.75} aria-hidden="true" />
+              <Code size={15} strokeWidth={1.85} aria-hidden="true" />
             ) : (
-              <Eye size={16} strokeWidth={1.75} aria-hidden="true" />
+              <Eye size={15} strokeWidth={1.85} aria-hidden="true" />
             )}
             <span>{tab.label}</span>
           </button>
@@ -76,7 +81,7 @@ export function CodeViewerHeader({
         onClick={onClose}
         aria-label="Tutup Code Viewer"
       >
-        <X size={20} strokeWidth={1.75} aria-hidden="true" />
+        <X size={18} strokeWidth={1.85} aria-hidden="true" />
       </button>
     </header>
   );

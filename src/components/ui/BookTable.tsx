@@ -26,7 +26,7 @@ export function BookTable({ books, changedIds }: BookTableProps) {
         {books.map((book) => {
           const changed = changedIds?.has(book.id) ?? false;
           return (
-            <tr key={book.id}>
+            <tr key={book.id} className={changed ? "data-row--changed" : undefined}>
               <td className="data-table__id">{book.id}</td>
               <td>{book.judul}</td>
               <td className="data-table__stock">

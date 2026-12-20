@@ -1,8 +1,24 @@
 import { Fragment, useState } from "react";
-import { ExternalLink } from "lucide-react";
 import { PageContainer } from "../components/layout/PageContainer";
 import { CodeBlock } from "../components/ui/CodeBlock";
 import { SectionHeading } from "../components/ui/SectionHeading";
+
+function PythonIcon() {
+  return (
+    <svg
+      width={17}
+      height={17}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      fillRule="evenodd"
+      clipRule="evenodd"
+      aria-hidden="true"
+    >
+      <path d="M11.914 0C5.82 0 6.2 2.656 6.2 2.656l.007 2.752h5.814v.826H3.9S0 5.789 0 11.969c0 6.18 3.403 5.96 3.403 5.96h2.03v-2.867s-.109-3.42 3.35-3.42h5.766s3.24.052 3.24-3.148V3.202S18.28 0 11.914 0zM8.708 1.85a1.045 1.045 0 1 1 0 2.09 1.045 1.045 0 0 1 0-2.09z" />
+      <path d="M12.086 24c6.094 0 5.714-2.656 5.714-2.656l-.007-2.752h-5.814v-.826h8.121S24 18.211 24 12.031c0-6.18-3.403-5.96-3.403-5.96h-2.03v2.867s.109 3.42-3.35 3.42H9.451s-3.24-.052-3.24 3.148v5.292S5.72 24 12.086 24zm3.206-1.85a1.045 1.045 0 1 1 0-2.09 1.045 1.045 0 0 1 0 2.09z" />
+    </svg>
+  );
+}
 
 interface LogicPredicate {
   id: string;
@@ -207,13 +223,13 @@ export function ConceptSection() {
                 menentukan pesan mana yang muncul lebih dulu.
               </p>
               <a
-                className="btn btn-outline btn--diag mt-4"
+                className="btn btn-outline mt-4"
                 href="https://docs.python.org/3/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
+                <PythonIcon />
                 Manual resmi Python
-                <ExternalLink size={17} strokeWidth={2} aria-hidden="true" />
               </a>
             </div>
             <div className="concept-row__code">

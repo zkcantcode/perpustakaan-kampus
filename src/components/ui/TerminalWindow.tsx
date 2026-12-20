@@ -35,12 +35,10 @@ export function TerminalWindow({
       tabIndex={regionTabIndex}
     >
       <div className="terminal-window__bar">
-        <span className="terminal-window__dots" aria-hidden="true">
-          <i />
-          <i />
-          <i />
+        <span className="fluent-tab-pill fluent-tab-pill--terminal">
+          <span className="fluent-tab-pill__dot" aria-hidden="true" />
+          <span className="terminal-window__title">{title}</span>
         </span>
-        <span className="terminal-window__title">{title}</span>
         {badge ? <span className="terminal-window__badge">{badge}</span> : null}
         {actions ? <span className="terminal-window__actions">{actions}</span> : null}
       </div>

@@ -21,12 +21,10 @@ export function CatalogCard() {
           Katalog buku Perpustakaan Kampus
         </h2>
         <div className="catalog-card__bar" aria-hidden="true">
-          <span className="catalog-card__dots">
-            <i />
-            <i />
-            <i />
+          <span className="fluent-tab-pill fluent-tab-pill--terminal">
+            <span className="fluent-tab-pill__dot" />
+            <span className="catalog-card__file">perpustakaan.py</span>
           </span>
-          <span className="catalog-card__file">perpustakaan.py</span>
           <span className="catalog-card__tag">Katalog buku</span>
         </div>
         <div className="catalog-card__table" aria-hidden="true">

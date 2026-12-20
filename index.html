@@ -9,7 +9,7 @@
       content="Presentasi proyek Perpustakaan Kampus, program Python untuk mencari, meminjam, dan mengembalikan buku, oleh Kelompok 04."
     />
     <meta name="author" content="Kelompok 04" />
-    <meta name="theme-color" content="#0b0c0e" />
+    <meta name="theme-color" content="#0b1020" />
     <link id="favicon" rel="icon" type="image/webp" href="/icon-light.webp" />
     <link rel="canonical" href="https://perpuskampus.site/" />
 
@@ -55,7 +55,7 @@
           }
           document.documentElement.dataset.theme = dark ? "dark" : "light";
           var themeMeta = document.querySelector('meta[name="theme-color"]');
-          if (themeMeta) themeMeta.setAttribute("content", dark ? "#0b0c0e" : "#f1f1ec");
+          if (themeMeta) themeMeta.setAttribute("content", dark ? "#0b1020" : "#eef2f7");
           var favicon = document.getElementById("favicon");
           if (favicon) favicon.href = dark ? "/icon-dark.webp" : "/icon-light.webp";
         } catch (error) {
@@ -65,45 +65,50 @@
     </script>
     <style>
       .boot-sk {
-        --sk-bg: #0b0c0e;
-        --sk-line: #2a2c32;
-        --sk-fill: rgba(236, 236, 230, 0.08);
-        --sk-hi: rgba(111, 227, 255, 0.14);
+        --sk-bg: #0b1020;
+        --sk-surface: rgba(28, 32, 46, 0.72);
+        --sk-line: rgba(255, 255, 255, 0.1);
+        --sk-fill: rgba(241, 245, 249, 0.08);
+        --sk-hi: rgba(56, 189, 248, 0.18);
         max-width: 1200px;
         min-height: 100dvh;
         margin: 0 auto;
-        border-inline: 1px solid var(--sk-line);
+        padding: 12px clamp(12px, 3vw, 24px);
         background: var(--sk-bg);
       }
       :root[data-theme="light"] .boot-sk {
-        --sk-bg: #f1f1ec;
-        --sk-line: #c4c4bb;
-        --sk-fill: rgba(13, 14, 17, 0.08);
-        --sk-hi: rgba(11, 79, 224, 0.12);
+        --sk-bg: #eef2f7;
+        --sk-surface: rgba(255, 255, 255, 0.72);
+        --sk-line: rgba(15, 23, 42, 0.08);
+        --sk-fill: rgba(15, 23, 42, 0.07);
+        --sk-hi: rgba(0, 120, 212, 0.14);
       }
       .boot-sk__bar {
-        height: 56px;
-        border-bottom: 1px solid var(--sk-line);
+        height: 60px;
+        border: 1px solid var(--sk-line);
+        border-radius: 18px;
+        background: var(--sk-surface);
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 0 16px;
+        padding: 0 18px;
       }
       .boot-sk__body {
         display: grid;
         grid-template-columns: minmax(0, 1fr);
-        gap: 2.5rem;
-        padding: clamp(2rem, 1.4rem + 2.5vw, 3.5rem) clamp(12px, 3vw, 32px);
+        gap: 1.5rem;
+        padding: clamp(1.5rem, 1.2rem + 2vw, 2.5rem) 0;
       }
       @media (min-width: 1024px) {
         .boot-sk__body {
           grid-template-columns: minmax(0, 7.5fr) minmax(0, 4.5fr);
-          align-items: center;
+          align-items: stretch;
         }
       }
       .boot-sk__block {
         position: relative;
         overflow: hidden;
+        border-radius: 14px;
         background: var(--sk-fill);
       }
       .boot-sk__block::after {
@@ -118,6 +123,10 @@
         display: flex;
         flex-direction: column;
         gap: 14px;
+        padding: 28px;
+        border: 1px solid var(--sk-line);
+        border-radius: 24px;
+        background: var(--sk-surface);
       }
       .boot-sk__btns {
         display: grid;
@@ -155,7 +164,7 @@
               <div class="boot-sk__block" style="height: 48px"></div>
             </div>
           </div>
-          <div class="boot-sk__block" style="height: 240px; border: 1px solid var(--sk-line)"></div>
+          <div class="boot-sk__block" style="height: 280px; border-radius: 24px; border: 1px solid var(--sk-line)"></div>
         </div>
       </div>
     </div>

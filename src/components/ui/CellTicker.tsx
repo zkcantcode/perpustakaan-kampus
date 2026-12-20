@@ -54,7 +54,15 @@ export function CellTicker({ items }: CellTickerProps) {
       cells: [],
     };
 
+    let laneWidth = 0;
+    const isCoarseOrNarrow =
+      typeof window.matchMedia === "function" &&
+      (window.matchMedia("(pointer: coarse)").matches ||
+        window.matchMedia("(max-width: 899px)").matches);
+    const progressStep = isCoarseOrNarrow ? 0.05 : 0.02;
+
     const measure = () => {
+      laneWidth = laneElement.clientWidth;
       const cells = Array.from(
         track.querySelectorAll<HTMLElement>(".ticker-cell"),
       ).map((el) => ({
@@ -73,7 +81,7 @@ export function CellTicker({ items }: CellTickerProps) {
       if (setWidth > 0) {
         const needed = Math.min(
           MAX_REPS,
-          Math.ceil(laneElement.clientWidth / setWidth) + 1,
+          Math.ceil(laneWidth / setWidth) + 1,
         );
         if (needed > reps) setReps(needed);
       }
@@ -244,7 +252,7 @@ export function CellTicker({ items }: CellTickerProps) {
         const skewPart = Math.abs(skew) > 0.05 ? ` skewX(${skew.toFixed(2)}deg)` : "";
         lane.track.style.transform = `translate3d(${lane.x.toFixed(2)}px, 0, 0)${skewPart}`;
 
-        const width = laneElement.clientWidth;
+        const width = laneWidth;
         const mid = width / 2;
         for (const cell of lane.cells) {
           const start = lane.x + cell.left;
@@ -261,7 +269,7 @@ export function CellTicker({ items }: CellTickerProps) {
             0,
             Math.min(1, (width - start) / (width + cell.width)),
           );
-          if (Math.abs(nextProgress - cell.progress) >= 0.02) {
+          if (Math.abs(nextProgress - cell.progress) >= progressStep) {
             cell.progress = nextProgress;
             cell.el.style.setProperty("--p", nextProgress.toFixed(2));
           }

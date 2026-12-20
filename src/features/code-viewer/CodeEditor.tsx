@@ -107,10 +107,7 @@ export function CodeEditor({
                   {line.length === 0
                     ? " "
                     : line.map((token, tokenIndex) => (
-                        <span
-                          key={tokenIndex}
-                          style={token.color ? { color: token.color } : undefined}
-                        >
+                        <span key={tokenIndex} className={token.className}>
                           {token.content}
                         </span>
                       ))}

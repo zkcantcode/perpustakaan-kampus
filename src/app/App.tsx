@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useState } from "react";
-import { BlueprintSpotlight } from "../components/ui/BlueprintSpotlight";
+import { FluentBackdrop } from "../components/ui/FluentBackdrop";
 import { CursorEffect } from "../components/ui/CursorEffect";
 import { BackToTop } from "../components/ui/BackToTop";
 import { SiteHeader } from "../components/layout/SiteHeader";
@@ -61,8 +61,10 @@ export function App() {
   const [viewerMounted, setViewerMounted] = useState(false);
   const [viewerOpen, setViewerOpen] = useState(false);
   const [viewerTab, setViewerTab] = useState<ViewerTab>("live");
+  const [viewerOrigin, setViewerOrigin] = useState<HTMLElement | null>(null);
 
-  const openViewer = useCallback((tab: ViewerTab) => {
+  const openViewer = useCallback((tab: ViewerTab, origin?: HTMLElement | null) => {
+    setViewerOrigin(origin ?? (document.activeElement instanceof HTMLElement ? document.activeElement : null));
     setViewerTab(tab);
     setViewerMounted(true);
     setViewerOpen(true);
@@ -72,10 +74,15 @@ export function App() {
     setViewerOpen(false);
   }, []);
 
-  const openLivePreview = useCallback(() => openViewer("live"), [openViewer]);
+  const openLivePreview = useCallback(
+    (origin?: HTMLElement | null) => openViewer("live", origin),
+    [openViewer],
+  );
 
   return (
     <div id="top" className="page-frame">
+      <FluentBackdrop />
+
       <a href="#konten" className="skip-link">
         Lompat ke konten
       </a>
@@ -103,13 +110,13 @@ export function App() {
           <CodeViewerDialog
             open={viewerOpen}
             activeTab={viewerTab}
+            originElement={viewerOrigin}
             onTabChange={setViewerTab}
             onClose={closeViewer}
           />
         </Suspense>
       ) : null}
 
-      <BlueprintSpotlight />
       <CursorEffect />
       <BackToTop />
     </div>

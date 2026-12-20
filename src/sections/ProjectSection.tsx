@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { Code2, Terminal } from "lucide-react";
 import { PROJECT } from "../data/project";
 import { PageContainer } from "../components/layout/PageContainer";
 import { Accordion } from "../components/ui/Accordion";
@@ -9,7 +9,7 @@ import { ShowcaseTerminal } from "../features/project-showcase/ShowcaseTerminal"
 import { ProjectSummaryContent } from "../features/project-summary/ProjectSummaryContent";
 
 interface ProjectSectionProps {
-  onOpenViewer: (tab: "kode" | "live") => void;
+  onOpenViewer: (tab: "kode" | "live", origin?: HTMLElement | null) => void;
 }
 
 export function ProjectSection({ onOpenViewer }: ProjectSectionProps) {
@@ -53,13 +53,19 @@ export function ProjectSection({ onOpenViewer }: ProjectSectionProps) {
             </div>
 
             <div className="project-actions">
-              <Button variant="solid" className="btn--diag" onClick={() => onOpenViewer("live")}>
+              <Button
+                variant="solid"
+                onClick={(event) => onOpenViewer("live", event.currentTarget)}
+              >
+                <Terminal size={17} strokeWidth={2} aria-hidden="true" />
                 Coba Live Preview
-                <ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" />
               </Button>
-              <Button variant="outline" className="btn--diag" onClick={() => onOpenViewer("kode")}>
+              <Button
+                variant="outline"
+                onClick={(event) => onOpenViewer("kode", event.currentTarget)}
+              >
+                <Code2 size={17} strokeWidth={2} aria-hidden="true" />
                 Lihat kode
-                <ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" />
               </Button>
             </div>
 

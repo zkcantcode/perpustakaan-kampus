@@ -33,8 +33,9 @@
 
 @layer base {
   :root {
-    --font-display: "Archivo Variable", "Archivo", system-ui, sans-serif;
-    --font-sans: "Archivo Variable", "Archivo", system-ui, sans-serif;
+    --font-display: "Inter Variable", "Inter", "Segoe UI Variable", "Segoe UI", system-ui,
+      sans-serif;
+    --font-sans: "Inter Variable", "Inter", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
     --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo,
       Consolas, monospace;
   }
@@ -75,22 +76,21 @@
 
   html::-webkit-scrollbar {
     display: block;
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
   }
 
   html::-webkit-scrollbar-track {
-    background: var(--bg);
-    border-left: 1px solid var(--line);
+    background: transparent;
   }
 
   html::-webkit-scrollbar-thumb {
-    background: var(--muted);
-    border: 1px solid var(--bg);
+    background: rgba(148, 163, 184, 0.35);
+    border-radius: 999px;
   }
 
   html::-webkit-scrollbar-thumb:hover {
-    background: var(--accent);
+    background: rgba(148, 163, 184, 0.58);
   }
 
   html::-webkit-scrollbar-button {
@@ -101,7 +101,7 @@
 
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 4.5rem;
+    scroll-padding-top: 5.5rem;
     -webkit-text-size-adjust: 100%;
   }
 
@@ -132,10 +132,9 @@
   h6 {
     margin: 0;
     font-family: var(--font-display);
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: -0.032em;
-    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.12;
     text-wrap: balance;
   }
 
@@ -219,34 +218,6 @@
 .page-frame > main {
   position: relative;
   z-index: 1;
-}
-
-.blueprint-spotlight {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0;
-  background-image:
-    linear-gradient(to right, var(--grid-spot) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-spot) 1px, transparent 1px);
-  background-size: 32px 32px;
-  background-position: top left;
-  -webkit-mask-image: radial-gradient(
-    280px circle at var(--spot-x, -400px) var(--spot-y, -400px),
-    #000 0%,
-    transparent 100%
-  );
-  mask-image: radial-gradient(
-    280px circle at var(--spot-x, -400px) var(--spot-y, -400px),
-    #000 0%,
-    transparent 100%
-  );
-  transition: opacity 320ms ease;
-}
-
-.blueprint-spotlight[data-active="true"] {
-  opacity: 1;
 }
 
 .page-container {

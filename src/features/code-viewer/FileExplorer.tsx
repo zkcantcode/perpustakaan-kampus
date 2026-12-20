@@ -1,4 +1,4 @@
-import { FileCode, Hash } from "lucide-react";
+import { ChevronDown, Hash } from "lucide-react";
 import { PROJECT } from "../../data/project";
 import { CODE_MARKERS } from "./code-markers";
 
@@ -11,10 +11,17 @@ interface FileExplorerProps {
 export function FileExplorer({ activeSymbol, onJumpToSymbol, disabled }: FileExplorerProps) {
   return (
     <nav className="file-explorer" aria-label="Berkas proyek dan simbol penting">
-      <p className="file-explorer__label">Berkas proyek</p>
+      <p className="file-explorer__label">Explorer</p>
+      <div className="file-explorer__root" aria-hidden="true">
+        <ChevronDown size={13} strokeWidth={2.2} />
+        <span>PERPUSTAKAAN-KAMPUS</span>
+      </div>
       <div className="file-explorer__item">
-        <FileCode size={15} strokeWidth={1.75} aria-hidden="true" />
-        <span>{PROJECT.fileName}</span>
+        <span className="file-explorer__pill" aria-hidden="true" />
+        <span className="file-badge" aria-hidden="true">
+          PY
+        </span>
+        <span className="file-explorer__name">{PROJECT.fileName}</span>
       </div>
 
       {onJumpToSymbol ? (
@@ -38,6 +45,19 @@ export function FileExplorer({ activeSymbol, onJumpToSymbol, disabled }: FileExp
           </ul>
         </div>
       ) : null}
+
+      <div className="file-explorer__card" aria-hidden="true">
+        <div className="file-explorer__card-head">
+          <span>Python Engine</span>
+          <span className="file-explorer__card-status">
+            <i />
+            Aktif
+          </span>
+        </div>
+        <p className="file-explorer__card-desc">
+          Source code asli Kelompok {PROJECT.group}, disorot dengan tema Fluent Studio.
+        </p>
+      </div>
     </nav>
   );
 }

@@ -3,7 +3,8 @@ import { useEffect, useRef, useState } from "react";
 type SurfaceTone = "dark" | "light";
 
 const INTERACTIVE_SELECTOR =
-  'a, button, input, textarea, select, [role="tab"], .logic-token, .ticker-cell--link';
+  'a, button, select, [role="tab"], .logic-token, .ticker-cell--link';
+const TEXT_INPUT_SELECTOR = 'input, textarea, [contenteditable="true"]';
 
 function parseColor(value: string): [number, number, number, number] | null {
   if (!value || value === "transparent") return null;
@@ -13,28 +14,10 @@ function parseColor(value: string): [number, number, number, number] | null {
   return [r, g, b, a];
 }
 
-function isPseudoFillingElement(style: CSSStyleDeclaration): boolean {
-  if (!style.content || style.content === "none" || style.content === "normal") {
-    return false;
-  }
-  const opacity = Number.parseFloat(style.opacity || "1");
-  if (opacity < 0.2) return false;
-  const transform = style.transform;
-  if (!transform || transform === "none") return true;
-  const matrixMatch = transform.match(/matrix\(([^)]+)\)/);
-  if (!matrixMatch) return true;
-  const parts = matrixMatch[1].split(",").map((part) => Number.parseFloat(part.trim()));
-  if (parts.length < 4) return true;
-  const scaleX = Math.hypot(parts[0], parts[1]);
-  const scaleY = Math.hypot(parts[2], parts[3]);
-  return scaleX >= 0.45 && scaleY >= 0.45;
-}
-
 function sampleLuminance(
   x: number,
   y: number,
   directTarget?: Element | null,
-  checkPseudo = true,
 ): number | null {
   const top = directTarget ?? document.elementFromPoint(x, y);
   if (!top) return null;
@@ -44,22 +27,6 @@ function sampleLuminance(
 
   while (node && node !== document.body && node !== document.documentElement) {
     const computed = window.getComputedStyle(node);
-
-    if (
-      checkPseudo &&
-      node.matches(".btn-solid, .btn-outline, .header-live") &&
-      (node.matches(":hover") || node.matches(":active"))
-    ) {
-      const beforeStyle = window.getComputedStyle(node, "::before");
-      if (isPseudoFillingElement(beforeStyle)) {
-        const beforeColor = parseColor(beforeStyle.backgroundColor);
-        if (beforeColor && beforeColor[3] > 0) {
-          layers.push(beforeColor);
-          if (beforeColor[3] >= 0.98) break;
-        }
-      }
-    }
-
     const parsed = parseColor(computed.backgroundColor);
     if (parsed && parsed[3] > 0) {
       layers.push(parsed);
@@ -71,7 +38,7 @@ function sampleLuminance(
   const bodyParsed = parseColor(window.getComputedStyle(document.body).backgroundColor);
   let composited: [number, number, number] = bodyParsed
     ? [bodyParsed[0], bodyParsed[1], bodyParsed[2]]
-    : [11, 12, 14];
+    : [11, 16, 32];
 
   for (let i = layers.length - 1; i >= 0; i -= 1) {
     const [r, g, b, a] = layers[i];
@@ -127,10 +94,13 @@ export function CursorEffect() {
     let scaleTarget = 1;
     let dotScale = 1;
     let dotScaleTarget = 1;
-    let pressing = false;
-    let hoveringInteractive = false;
+    let stretch = 0;
+    let angle = 0;
     let visible = false;
-    let needsSample = true;
+    let hoveringInteractive = false;
+    let hoveringText = false;
+    let pressing = false;
+    let needsSample = false;
     let lastSampleAt = 0;
     let lastFrameAt = performance.now();
     let frame = 0;
@@ -147,11 +117,10 @@ export function CursorEffect() {
       x: number,
       y: number,
       directTarget?: Element | null,
-      checkPseudo = true,
     ): SurfaceTone => {
-      const luminance = sampleLuminance(x, y, directTarget, checkPseudo);
+      const luminance = sampleLuminance(x, y, directTarget);
       if (luminance !== null) {
-        const next: SurfaceTone = luminance < 0.36 ? "dark" : "light";
+        const next: SurfaceTone = luminance < 0.38 ? "dark" : "light";
         applySurface(next);
         return next;
       }
@@ -161,8 +130,12 @@ export function CursorEffect() {
       return fallback;
     };
 
-    let lastTouchRipple: { outer: HTMLElement; inner: HTMLElement; startX: number; startY: number } | null =
-      null;
+    let lastTouchRipple: {
+      outer: HTMLElement;
+      inner: HTMLElement;
+      startX: number;
+      startY: number;
+    } | null = null;
 
     const spawnBurst = (
       clientX: number,
@@ -174,11 +147,11 @@ export function CursorEffect() {
       if (!layer) return;
 
       const existingRipples = layer.querySelectorAll(".cursor-ripple");
-      if (existingRipples.length >= 4) {
+      if (existingRipples.length >= 3) {
         existingRipples[0]?.remove();
       }
       const existingCores = layer.querySelectorAll(".cursor-ripple-core");
-      if (existingCores.length >= 4) {
+      if (existingCores.length >= 3) {
         existingCores[0]?.remove();
       }
 
@@ -206,26 +179,38 @@ export function CursorEffect() {
         lastTouchRipple = { outer, inner, startX: clientX, startY: clientY };
       }
 
-      window.setTimeout(() => {
-        outer.remove();
-        inner.remove();
-        if (lastTouchRipple?.outer === outer) {
-          lastTouchRipple = null;
-        }
-      }, isTouch ? 380 : 460);
+      window.setTimeout(
+        () => {
+          outer.remove();
+          inner.remove();
+          if (lastTouchRipple?.outer === outer) {
+            lastTouchRipple = null;
+          }
+        },
+        isTouch ? 360 : 440,
+      );
     };
 
     const updateTargets = () => {
-      if (pressing) {
-        scaleTarget = 0.72;
-        dotScaleTarget = 0.75;
+      if (hoveringText) {
+        scaleTarget = 0.6;
+        dotScaleTarget = 0;
+      } else if (pressing) {
+        scaleTarget = 0.78;
+        dotScaleTarget = 0.72;
       } else if (hoveringInteractive) {
-        scaleTarget = 1.32;
+        scaleTarget = 1.46;
         dotScaleTarget = 0.55;
       } else {
         scaleTarget = 1;
         dotScaleTarget = 1;
       }
+    };
+
+    const ensureLoop = () => {
+      if (!isFine || frame !== 0) return;
+      lastFrameAt = performance.now();
+      frame = window.requestAnimationFrame(loop);
     };
 
     const handleMove = (event: PointerEvent) => {
@@ -240,17 +225,24 @@ export function CursorEffect() {
         layer?.classList.add("is-visible");
         syncSurfaceAt(targetX, targetY);
       }
+      ensureLoop();
     };
 
     const handleOver = (event: PointerEvent) => {
       if (event.pointerType === "touch") return;
       const target = event.target as Element | null;
-      const hit = Boolean(target?.closest?.(INTERACTIVE_SELECTOR));
-      if (hit !== hoveringInteractive) {
-        hoveringInteractive = hit;
-        if (layer) layer.dataset.active = String(hit);
+      const hitText = Boolean(target?.closest?.(TEXT_INPUT_SELECTOR));
+      const hitInteractive = !hitText && Boolean(target?.closest?.(INTERACTIVE_SELECTOR));
+      if (hitInteractive !== hoveringInteractive || hitText !== hoveringText) {
+        hoveringInteractive = hitInteractive;
+        hoveringText = hitText;
+        if (layer) {
+          layer.dataset.active = String(hitInteractive);
+          layer.dataset.text = String(hitText);
+        }
         updateTargets();
         needsSample = true;
+        ensureLoop();
       }
     };
 
@@ -260,7 +252,7 @@ export function CursorEffect() {
         event.clientX - lastTouchRipple.startX,
         event.clientY - lastTouchRipple.startY,
       );
-      if (dist > 10) {
+      if (dist > 8) {
         lastTouchRipple.outer.classList.add("cursor-ripple--muted");
         lastTouchRipple.inner.classList.add("cursor-ripple--muted");
         lastTouchRipple = null;
@@ -275,7 +267,6 @@ export function CursorEffect() {
         event.clientX,
         event.clientY,
         isTouch ? target : undefined,
-        !isTouch,
       );
       spawnBurst(event.clientX, event.clientY, isTouch, tone, isInteractive);
       if (!isTouch) {
@@ -283,6 +274,7 @@ export function CursorEffect() {
         if (layer) layer.dataset.pressing = "true";
         updateTargets();
         needsSample = true;
+        ensureLoop();
       }
     };
 
@@ -292,6 +284,7 @@ export function CursorEffect() {
       if (layer) layer.dataset.pressing = "false";
       updateTargets();
       needsSample = true;
+      ensureLoop();
     };
 
     const handleLeave = () => {
@@ -319,16 +312,19 @@ export function CursorEffect() {
       const dt = Math.min(Math.max((now - lastFrameAt) / 1000, 0.001), 0.05);
       lastFrameAt = now;
 
-      if (visible && dotRef.current && (needsSample || now - lastSampleAt > 65)) {
+      if (visible && dotRef.current && (needsSample || now - lastSampleAt > 75)) {
         lastSampleAt = now;
         needsSample = false;
         syncSurfaceAt(targetX, targetY);
       }
 
       // Exponential smoothing agar kecepatan identik di 60Hz, 120Hz, maupun 144Hz.
-      const dotFollow = 1 - Math.exp(-dt * 42);
-      const ringFollow = 1 - Math.exp(-dt * 14);
-      const scaleFollow = 1 - Math.exp(-dt * 18);
+      const dotFollow = 1 - Math.exp(-dt * 44);
+      const ringFollow = 1 - Math.exp(-dt * 15);
+      const scaleFollow = 1 - Math.exp(-dt * 16);
+
+      const prevRingX = ringX;
+      const prevRingY = ringY;
 
       dotX += (targetX - dotX) * dotFollow;
       dotY += (targetY - dotY) * dotFollow;
@@ -337,20 +333,46 @@ export function CursorEffect() {
       scale += (scaleTarget - scale) * scaleFollow;
       dotScale += (dotScaleTarget - dotScale) * scaleFollow;
 
+      const dx = ringX - prevRingX;
+      const dy = ringY - prevRingY;
+      const speed = Math.hypot(dx, dy) / dt;
+      const targetStretch =
+        hoveringInteractive || hoveringText || pressing
+          ? 0
+          : Math.min(0.22, speed / 4200);
+      stretch += (targetStretch - stretch) * (1 - Math.exp(-dt * 14));
+      if (speed > 25 && targetStretch > 0.006) {
+        angle = Math.atan2(dy, dx);
+      }
+
       const dot = dotRef.current;
       if (dot) {
         dot.style.transform = `translate3d(${dotX.toFixed(1)}px, ${dotY.toFixed(1)}px, 0) translate(-50%, -50%) scale(${dotScale.toFixed(3)})`;
       }
+
       const ring = ringRef.current;
       if (ring) {
-        ring.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0) translate(-50%, -50%) scale(${scale.toFixed(3)})`;
+        const sx = scale * (1 + stretch);
+        const sy = scale * (1 - stretch * 0.45);
+        const rot = stretch > 0.005 ? ` rotate(${angle.toFixed(3)}rad)` : "";
+        ring.style.transform = `translate3d(${ringX.toFixed(1)}px, ${ringY.toFixed(1)}px, 0) translate(-50%, -50%)${rot} scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
       }
 
-      frame = window.requestAnimationFrame(loop);
+      const settled =
+        Math.hypot(targetX - ringX, targetY - ringY) < 0.08 &&
+        Math.hypot(targetX - dotX, targetY - dotY) < 0.08 &&
+        Math.abs(scaleTarget - scale) < 0.003 &&
+        Math.abs(dotScaleTarget - dotScale) < 0.003 &&
+        stretch < 0.003;
+
+      if (visible && !settled) {
+        frame = window.requestAnimationFrame(loop);
+      } else {
+        frame = 0;
+      }
     };
 
     if (isFine) {
-      frame = window.requestAnimationFrame(loop);
       window.addEventListener("pointermove", handleMove, { passive: true });
       window.addEventListener("pointerover", handleOver, { passive: true });
       window.addEventListener("pointerup", handleUp, { passive: true });
@@ -380,6 +402,7 @@ export function CursorEffect() {
         data-surface="dark"
         data-active="false"
         data-pressing="false"
+        data-text="false"
         aria-hidden="true"
       >
         <span ref={ringRef} className="cursor-ring" />

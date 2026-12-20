@@ -1,30 +1,37 @@
 export interface HighlightToken {
   content: string;
-  color?: string;
+  className?: string;
 }
 
 export type HighlightedLine = HighlightToken[];
 
+const COLOR_TO_CLASS: Record<string, string> = {
+  "#c586c0": "tok-kw",
+  "#60cdff": "tok-fn",
+  "#ce9178": "tok-str",
+  "#b5cea8": "tok-num",
+  "#6a9955": "tok-com",
+  "#4ec9b0": "tok-type",
+  "#9cdcfe": "tok-prop",
+  "#94a3b8": "tok-punct",
+};
+
 // Scope diurutkan dari umum ke khusus agar komentar & string tidak tertimpa.
-const KATALOG_THEME = {
-  name: "katalog-dark",
+const FLUENT_THEME = {
+  name: "fluent-python",
   type: "dark" as const,
   colors: {
-    "editor.background": "#0d0f12",
-    "editor.foreground": "#ecece6",
+    "editor.background": "#14161b",
+    "editor.foreground": "#e2e8f0",
   },
   tokenColors: [
     {
       scope: ["punctuation", "meta.brace", "meta.delimiter", "meta.bracket"],
-      settings: { foreground: "#9b9da6" },
-    },
-    {
-      scope: ["keyword.operator", "keyword.operator.logical", "keyword.operator.word", "operator"],
-      settings: { foreground: "#ecece6" },
+      settings: { foreground: "#94a3b8" },
     },
     {
       scope: ["variable", "variable.other", "variable.parameter", "meta.generic-name"],
-      settings: { foreground: "#ecece6" },
+      settings: { foreground: "#9cdcfe" },
     },
     {
       scope: [
@@ -34,25 +41,19 @@ const KATALOG_THEME = {
         "keyword.control.import",
         "keyword.control.conditional",
         "keyword.control.loop",
+        "keyword.operator.logical",
+        "keyword.operator.word",
         "keyword.other",
         "storage.type",
         "storage.type.function",
         "storage.type.class",
         "storage.modifier",
       ],
-      settings: { foreground: "#6fe3ff" },
-    },
-    {
-      scope: ["string", "string.quoted", "string.quoted.single", "string.quoted.double", "string.quoted.multi"],
-      settings: { foreground: "#6fe3ff" },
-    },
-    {
-      scope: ["constant.numeric", "constant.language", "constant.character.escape", "constant.other"],
-      settings: { foreground: "#6fe3ff" },
+      settings: { foreground: "#c586c0" },
     },
     {
       scope: ["entity.name.type", "entity.name.class", "support.type", "support.class"],
-      settings: { foreground: "#ecece6" },
+      settings: { foreground: "#4ec9b0" },
     },
     {
       scope: [
@@ -61,7 +62,21 @@ const KATALOG_THEME = {
         "support.function.builtin",
         "meta.function-call.generic.python",
       ],
-      settings: { foreground: "#ecece6" },
+      settings: { foreground: "#60cdff" },
+    },
+    {
+      scope: ["constant.numeric", "constant.language", "constant.character.escape", "constant.other"],
+      settings: { foreground: "#b5cea8" },
+    },
+    {
+      scope: [
+        "string",
+        "string.quoted",
+        "string.quoted.single",
+        "string.quoted.double",
+        "string.quoted.multi",
+      ],
+      settings: { foreground: "#ce9178" },
     },
     {
       scope: [
@@ -70,7 +85,7 @@ const KATALOG_THEME = {
         "comment.line.number-sign.python",
         "comment.block",
       ],
-      settings: { foreground: "#9b9da6", fontStyle: "italic" },
+      settings: { foreground: "#6a9955" },
     },
   ],
 };
@@ -87,7 +102,7 @@ async function createCore() {
   ]);
 
   return core.createHighlighterCore({
-    themes: [KATALOG_THEME],
+    themes: [FLUENT_THEME],
     langs: pythonLanguage.default,
     engine: engine.createJavaScriptRegexEngine(),
   });
@@ -107,12 +122,15 @@ export async function highlightPython(code: string): Promise<HighlightedLine[]> 
   const highlighter = await getCore();
   const result = highlighter.codeToTokens(code, {
     lang: "python",
-    theme: "katalog-dark",
+    theme: "fluent-python",
   });
   return result.tokens.map((line) =>
-    line.map((token) => ({
-      content: token.content,
-      color: token.color,
-    })),
+    line.map((token) => {
+      const key = token.color?.toLowerCase();
+      return {
+        content: token.content,
+        className: key ? COLOR_TO_CLASS[key] : undefined,
+      };
+    }),
   );
 }

@@ -28,7 +28,7 @@ function applyThemeToDocument(resolved: ResolvedTheme) {
   document.documentElement.dataset.theme = resolved;
   const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
   if (meta) {
-    meta.content = resolved === "dark" ? "#0b0c0e" : "#f1f1ec";
+    meta.content = resolved === "dark" ? "#0b1020" : "#eef2f7";
   }
   const favicon = document.getElementById("favicon") as HTMLLinkElement | null;
   if (favicon) {

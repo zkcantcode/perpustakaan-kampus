@@ -94,12 +94,12 @@ export function CodeBlock({
   return (
     <div ref={rootRef} className={`code-block${activeLineSet ? " code-block--focusing" : ""}`}>
       <div className="code-block__bar">
-        <span className="code-block__dots" aria-hidden="true">
-          <i />
-          <i />
-          <i />
+        <span className="fluent-tab-pill">
+          <span className="file-badge" aria-hidden="true">
+            PY
+          </span>
+          <span className="code-block__file">{fileName}</span>
         </span>
-        <span className="code-block__file">{fileName}</span>
         <span className="sr-only" role="status" aria-live="polite">
           {copyState === "copied" ? "Kode tersalin" : ""}
         </span>
@@ -139,10 +139,7 @@ export function CodeBlock({
                 {line.length === 0
                   ? " "
                   : line.map((token, tokenIndex) => (
-                      <span
-                        key={tokenIndex}
-                        style={token.color ? { color: token.color } : undefined}
-                      >
+                      <span key={tokenIndex} className={token.className}>
                         {token.content}
                       </span>
                     ))}

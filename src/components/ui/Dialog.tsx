@@ -1,9 +1,10 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 
 interface DialogProps {
   open: boolean;
   onClose: () => void;
+  originElement?: HTMLElement | null;
   labelledBy: string;
   panelClassName?: string;
   children: ReactNode;
@@ -18,10 +19,55 @@ const FOCUSABLE_SELECTOR = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(", ");
 
-export function Dialog({ open, onClose, labelledBy, panelClassName, children }: DialogProps) {
+function applyGenieVector(panel: HTMLElement, origin: HTMLElement | null) {
+  const vw = window.innerWidth || 1024;
+  const vh = window.innerHeight || 768;
+
+  let dx = 0;
+  let dy = 24;
+
+  if (origin && document.contains(origin)) {
+    const rect = origin.getBoundingClientRect();
+    const visible =
+      rect.width > 0 &&
+      rect.height > 0 &&
+      rect.bottom > -80 &&
+      rect.top < vh + 80 &&
+      rect.right > -80 &&
+      rect.left < vw + 80;
+
+    if (visible) {
+      const targetX = rect.left + rect.width / 2;
+      const targetY = rect.top + rect.height / 2;
+      const maxDx = vw * 0.46;
+      const maxDy = vh * 0.46;
+      dx = Math.max(-maxDx, Math.min(maxDx, targetX - vw / 2));
+      dy = Math.max(-maxDy, Math.min(maxDy, targetY - vh / 2));
+    }
+  }
+
+  const skewDeg = Math.max(-8, Math.min(8, (dx / Math.max(vw, 320)) * -14));
+
+  panel.style.setProperty("--genie-x", `${dx.toFixed(1)}px`);
+  panel.style.setProperty("--genie-y", `${dy.toFixed(1)}px`);
+  panel.style.setProperty("--genie-mid-x", `${(dx * 0.36).toFixed(1)}px`);
+  panel.style.setProperty("--genie-mid-y", `${(dy * 0.44).toFixed(1)}px`);
+  panel.style.setProperty("--genie-skew", `${skewDeg.toFixed(2)}deg`);
+}
+
+export function Dialog({
+  open,
+  onClose,
+  originElement,
+  labelledBy,
+  panelClassName,
+  children,
+}: DialogProps) {
   const overlayRef = useRef<HTMLDivElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
+  const lastOriginRef = useRef<HTMLElement | null>(null);
+  const hasOpenedRef = useRef(false);
   const onCloseRef = useRef(onClose);
 
   useEffect(() => {
@@ -35,6 +81,50 @@ export function Dialog({ open, onClose, labelledBy, panelClassName, children }: 
     }
   }, [open]);
 
+  useLayoutEffect(() => {
+    const overlay = overlayRef.current;
+    const panel = panelRef.current;
+    if (!overlay || !panel) return;
+
+    if (open) {
+      hasOpenedRef.current = true;
+      overlay.dataset.hasOpened = "true";
+      const origin =
+        originElement ??
+        (document.activeElement instanceof HTMLElement ? document.activeElement : null);
+      lastOriginRef.current = origin;
+      applyGenieVector(panel, origin);
+    } else if (hasOpenedRef.current) {
+      applyGenieVector(panel, lastOriginRef.current ?? originElement ?? null);
+    } else {
+      return;
+    }
+
+    if (
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+
+    panel.dataset.animating = "true";
+    const clearAnimating = () => {
+      delete panel.dataset.animating;
+    };
+
+    const handleEnd = (event: AnimationEvent) => {
+      if (event.target === panel) clearAnimating();
+    };
+
+    panel.addEventListener("animationend", handleEnd);
+    const timer = window.setTimeout(clearAnimating, open ? 420 : 320);
+
+    return () => {
+      panel.removeEventListener("animationend", handleEnd);
+      window.clearTimeout(timer);
+    };
+  }, [open, originElement]);
+
   useEffect(() => {
     if (!open) return;
     const overlay = overlayRef.current;
@@ -42,7 +132,8 @@ export function Dialog({ open, onClose, labelledBy, panelClassName, children }: 
     if (!overlay || !panel) return;
 
     triggerRef.current =
-      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+      originElement ??
+      (document.activeElement instanceof HTMLElement ? document.activeElement : null);
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -101,7 +192,7 @@ export function Dialog({ open, onClose, labelledBy, panelClassName, children }: 
         trigger.focus({ preventScroll: true });
       }
     };
-  }, [open]);
+  }, [open, originElement]);
 
   return createPortal(
     <div

@@ -9,7 +9,7 @@ interface SiteHeaderProps {
   themeMode: ThemeMode;
   resolvedTheme: ResolvedTheme;
   onThemeChange: (mode: ThemeMode) => void;
-  onOpenLivePreview: () => void;
+  onOpenLivePreview: (origin?: HTMLElement | null) => void;
 }
 
 // Panel & scrim dirender sebagai sibling <header> agar backdrop-filter tidak terisolasi oleh backdrop root header.
@@ -231,7 +231,11 @@ export function SiteHeader({
             <ThemeToggle mode={themeMode} resolved={resolvedTheme} onChange={onThemeChange} />
           </div>
 
-          <button type="button" className="header-live" onClick={onOpenLivePreview}>
+          <button
+            type="button"
+            className="header-live"
+            onClick={(event) => onOpenLivePreview(event.currentTarget)}
+          >
             Live Preview
           </button>
 

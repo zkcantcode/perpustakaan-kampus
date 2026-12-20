@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowRight, ArrowUpRight, BookOpen, Bookmark, ListOrdered, Users } from "lucide-react";
+import { BookOpen, Bookmark, Code2, ListOrdered, Terminal, Users } from "lucide-react";
 import { PROJECT } from "../data/project";
 import { useMagnetic } from "../hooks/useMagnetic";
 import { CatalogCard } from "../features/catalog-card/CatalogCard";
@@ -8,7 +8,7 @@ import { SectionTitle } from "../components/ui/SectionTitle";
 import { PageContainer } from "../components/layout/PageContainer";
 
 interface HeroSectionProps {
-  onOpenViewer: (tab: "kode" | "live") => void;
+  onOpenViewer: (tab: "kode" | "live", origin?: HTMLElement | null) => void;
 }
 
 const TICKER_ITEMS = [
@@ -58,20 +58,28 @@ export function HeroSection({ onOpenViewer }: HeroSectionProps) {
             </p>
             <div className="hero-actions" data-reveal>
               <span ref={liveBtnRef} className="magnetic-wrap">
-                <Button variant="solid" className="btn--down w-full" onClick={() => onOpenViewer("live")}>
+                <Button
+                  variant="solid"
+                  className="w-full"
+                  onClick={(event) => onOpenViewer("live", event.currentTarget)}
+                >
+                  <Terminal size={17} strokeWidth={2} aria-hidden="true" />
                   Coba Live Preview
-                  <ArrowDown size={17} strokeWidth={2} aria-hidden="true" />
                 </Button>
               </span>
               <span ref={codeBtnRef} className="magnetic-wrap">
-                <Button variant="outline" className="btn--diag w-full" onClick={() => onOpenViewer("kode")}>
+                <Button
+                  variant="outline"
+                  className="w-full"
+                  onClick={(event) => onOpenViewer("kode", event.currentTarget)}
+                >
+                  <Code2 size={17} strokeWidth={2} aria-hidden="true" />
                   Lihat kode
-                  <ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" />
                 </Button>
               </span>
               <a href="#anggota" className="btn btn-outline">
+                <Users size={17} strokeWidth={2} aria-hidden="true" />
                 Kenali anggota
-                <ArrowRight size={17} strokeWidth={2} aria-hidden="true" />
               </a>
             </div>
           </div>

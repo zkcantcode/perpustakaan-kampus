@@ -212,17 +212,34 @@
 
 /* ---------- Pergantian konten ---------- */
 
-@keyframes tab-in {
+@keyframes tab-in-left {
   from {
     opacity: 0;
+    transform: translateX(-10px);
   }
   to {
     opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes tab-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
 .animate-tab {
-  animation: tab-in 180ms ease both;
+  animation: tab-in-left 240ms var(--ease-fluent) both;
+}
+
+#viewer-panel-live.animate-tab {
+  animation-name: tab-in-right;
 }
 
 @keyframes dropdown-in {
@@ -243,27 +260,27 @@
 @keyframes step-in-next {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(12px) scale(0.992);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
 @keyframes step-in-prev {
   from {
     opacity: 0;
-    transform: translateY(-10px);
+    transform: translateY(-12px) scale(0.992);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
 .animate-step {
-  animation: step-in-next 280ms var(--ease-kinetic) both;
+  animation: step-in-next 320ms var(--ease-fluent) both;
 }
 
 .animate-step[data-dir="prev"] {
@@ -304,7 +321,7 @@
   animation: icon-spin-in 300ms ease both;
 }
 
-/* ---------- Dialog ---------- */
+/* ---------- Dialog (Fluent Genie Effect) ---------- */
 
 @keyframes dialog-overlay-in {
   from {
@@ -315,33 +332,142 @@
   }
 }
 
-@keyframes dialog-panel-in {
-  from {
+@keyframes dialog-genie-in {
+  0% {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translate3d(var(--genie-x, 0px), var(--genie-y, 24px), 0)
+      scale(0.14, 0.08)
+      skewX(var(--genie-skew, 0deg));
   }
-  to {
+  42% {
+    opacity: 0.94;
+    transform: translate3d(var(--genie-mid-x, 0px), var(--genie-mid-y, 10px), 0)
+      scale(0.62, 0.88)
+      skewX(calc(var(--genie-skew, 0deg) * 0.42));
+  }
+  100% {
     opacity: 1;
-    transform: none;
+    transform: translate3d(0, 0, 0) scale(1, 1) skewX(0deg);
+  }
+}
+
+@keyframes dialog-genie-out {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1, 1) skewX(0deg);
+  }
+  46% {
+    opacity: 0.86;
+    transform: translate3d(var(--genie-mid-x, 0px), var(--genie-mid-y, 10px), 0)
+      scale(0.54, 0.82)
+      skewX(calc(var(--genie-skew, 0deg) * 0.52));
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--genie-x, 0px), var(--genie-y, 24px), 0)
+      scale(0.12, 0.06)
+      skewX(var(--genie-skew, 0deg));
+  }
+}
+
+@keyframes dialog-genie-in-mobile {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--genie-x, 0px), var(--genie-y, 24px), 0) scale(0.22, 0.12);
+  }
+  46% {
+    opacity: 0.94;
+    transform: translate3d(var(--genie-mid-x, 0px), var(--genie-mid-y, 10px), 0) scale(0.7, 0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+}
+
+@keyframes dialog-genie-out-mobile {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1, 1);
+  }
+  48% {
+    opacity: 0.85;
+    transform: translate3d(var(--genie-mid-x, 0px), var(--genie-mid-y, 10px), 0) scale(0.6, 0.84);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--genie-x, 0px), var(--genie-y, 24px), 0) scale(0.2, 0.1);
   }
 }
 
 .dialog-overlay[data-state="open"] {
-  animation: dialog-overlay-in 200ms ease both;
+  animation: dialog-overlay-in 260ms var(--ease-fluent) both;
 }
 
 .dialog-overlay[data-state="open"] .dialog-panel {
-  animation: dialog-panel-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: dialog-genie-in 360ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.dialog-overlay[data-state="closed"][data-has-opened="true"] {
+  transition:
+    opacity 250ms cubic-bezier(0.4, 0, 0.8, 1),
+    visibility 0s linear 260ms;
+}
+
+.dialog-overlay[data-state="closed"][data-has-opened="true"] .dialog-panel {
+  animation: dialog-genie-out 250ms cubic-bezier(0.4, 0, 0.85, 0.6) forwards;
+}
+
+@media (max-width: 899px), (hover: none), (pointer: coarse) {
+  .dialog-overlay[data-state="open"] .dialog-panel {
+    animation: dialog-genie-in-mobile 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  .dialog-overlay[data-state="closed"][data-has-opened="true"] {
+    transition:
+      opacity 210ms cubic-bezier(0.4, 0, 0.8, 1),
+      visibility 0s linear 220ms;
+  }
+
+  .dialog-overlay[data-state="closed"][data-has-opened="true"] .dialog-panel {
+    animation: dialog-genie-out-mobile 210ms cubic-bezier(0.4, 0, 0.85, 0.6) forwards;
+  }
+}
+
+:root[data-perf="lite"] .dialog-overlay[data-state="open"] .dialog-panel {
+  animation: dialog-genie-in-mobile 280ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+:root[data-perf="lite"] .dialog-overlay[data-state="closed"][data-has-opened="true"] {
+  transition:
+    opacity 210ms cubic-bezier(0.4, 0, 0.8, 1),
+    visibility 0s linear 220ms;
+}
+
+:root[data-perf="lite"] .dialog-overlay[data-state="closed"][data-has-opened="true"] .dialog-panel {
+  animation: dialog-genie-out-mobile 210ms cubic-bezier(0.4, 0, 0.85, 0.6) forwards;
 }
 
 /* ---------- Live Preview ---------- */
 
 @keyframes stock-highlight {
   0% {
-    background-color: rgba(111, 227, 255, 0.3);
+    background-color: rgba(var(--accent-rgb), 0.34);
+    transform: scale(1.1);
   }
-  62% {
-    background-color: rgba(111, 227, 255, 0.2);
+  55% {
+    background-color: rgba(var(--accent-rgb), 0.18);
+    transform: scale(1.02);
+  }
+  100% {
+    background-color: transparent;
+    transform: scale(1);
+  }
+}
+
+@keyframes row-highlight {
+  0% {
+    background-color: rgba(var(--accent-rgb), 0.16);
   }
   100% {
     background-color: transparent;
@@ -349,13 +475,20 @@
 }
 
 .data-stock--changed {
-  animation: stock-highlight 650ms ease-out;
+  display: inline-flex;
+  border-radius: 6px;
+  padding-inline: 5px;
+  animation: stock-highlight 680ms var(--ease-fluent);
+}
+
+.data-row--changed {
+  animation: row-highlight 680ms var(--ease-fluent);
 }
 
 @keyframes exchange-in {
   from {
     opacity: 0;
-    transform: translateY(4px);
+    transform: translateY(7px);
   }
   to {
     opacity: 1;
@@ -364,22 +497,23 @@
 }
 
 .terminal-log .terminal-exchange:last-child {
-  animation: exchange-in 200ms ease both;
+  animation: exchange-in 260ms var(--ease-fluent) both;
 }
 
 @keyframes chip-in {
   from {
     opacity: 0;
-    transform: translateY(2px);
+    transform: translateY(6px) scale(0.95);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
 .quick-chip {
-  animation: chip-in 160ms ease-out both;
+  animation: chip-in 240ms var(--ease-fluent) both;
+  animation-delay: calc(var(--chip-i, 0) * 26ms);
 }
 
 /* ---------- Transkrip showcase ---------- */
@@ -423,59 +557,58 @@
 
 @keyframes cursor-ripple {
   0% {
-    opacity: 0.92;
-    transform: translate(-50%, -50%) scale(0.45);
+    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(0.35);
   }
-  55% {
-    opacity: 0.46;
+  45% {
+    opacity: 0.48;
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(var(--ripple-scale, 2.9));
+    transform: translate(-50%, -50%) scale(var(--ripple-scale, 3.2));
   }
 }
 
 @keyframes cursor-ripple-touch {
   0% {
-    opacity: 0.88;
-    transform: translate(-50%, -50%) scale(0.55);
+    opacity: 0.82;
+    transform: translate(-50%, -50%) scale(0.38);
   }
-  50% {
+  48% {
     opacity: 0.42;
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(var(--ripple-scale, 2.5));
+    transform: translate(-50%, -50%) scale(var(--ripple-scale, 2.8));
   }
 }
 
 @keyframes cursor-ripple-core {
   0% {
-    opacity: 0.92;
-    transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+    opacity: 0.78;
+    transform: translate(-50%, -50%) scale(0.45);
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(1.95) rotate(45deg);
+    transform: translate(-50%, -50%) scale(2.35);
   }
 }
 
 @keyframes cursor-ripple-core-touch {
   0% {
-    opacity: 0.9;
-    transform: translate(-50%, -50%) scale(0.5) rotate(0deg);
+    opacity: 0.76;
+    transform: translate(-50%, -50%) scale(0.42);
   }
   100% {
     opacity: 0;
-    transform: translate(-50%, -50%) scale(1.6) rotate(45deg);
+    transform: translate(-50%, -50%) scale(2.15);
   }
 }
 
 /* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
-  .cursor-layer,
-  .blueprint-spotlight {
+  .cursor-layer {
     display: none;
   }
 }
@@ -513,6 +646,8 @@
   .terminal-stream-line,
   .theme-toggle__icon,
   .quick-chip,
+  .data-stock--changed,
+  .data-row--changed,
   .showcase-terminal--replaying .showcase-line,
   .terminal-log .terminal-exchange:last-child,
   .showcase-terminal--replaying .showcase-replay svg {
