@@ -1802,6 +1802,33 @@
   line-height: 1.65;
 }
 
+.edition-banner__eyebrow .eyebrow__group > :nth-child(1) {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.edition-banner__num {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.edition-banner__badge {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0.9rem;
+  padding: 0.36rem 0.72rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--acrylic-border-strong);
+  background: var(--acrylic-subtle-bg);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+
 .edition-banner__action {
   flex: none;
 }
