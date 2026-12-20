@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { PageContainer } from "../components/layout/PageContainer";
 import { SiteFooter } from "../components/layout/SiteFooter";
 import { Eyebrow } from "../components/ui/Eyebrow";
@@ -16,6 +17,37 @@ export function ThankYouSection() {
           />
         </div>
         <SiteFooter />
+        <aside
+          aria-labelledby="edition-switch-heading"
+          className="edition-banner"
+          data-reveal
+        >
+          <div className="edition-banner__copy">
+            <p className="edition-banner__eyebrow">
+              <span className="edition-banner__sq" aria-hidden="true" />
+              <span>Pengalaman desain alternatif</span>
+              <span aria-hidden="true">/</span>
+              <span className="edition-banner__num">02</span>
+            </p>
+            <h2 id="edition-switch-heading" className="edition-banner__title">
+              SATU PROYEK. PERSPEKTIF BERBEDA.
+            </h2>
+            <p className="edition-banner__desc">
+              Jelajahi Sistem Perpustakaan Kampus melalui pendekatan desain yang berbeda. Nikmati
+              pengalaman visual yang lebih dinamis dengan sentuhan Fluent Design dan material
+              Acrylic.
+            </p>
+          </div>
+          <div className="edition-banner__action">
+            <a
+              href="https://modern.perpuskampus.site"
+              className="btn btn-solid btn--diag"
+            >
+              Jelajahi Edisi Modern
+              <ArrowUpRight size={17} strokeWidth={2} aria-hidden="true" />
+            </a>
+          </div>
+        </aside>
       </PageContainer>
     </section>
   );
