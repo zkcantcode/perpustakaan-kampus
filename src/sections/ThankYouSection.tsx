@@ -25,17 +25,19 @@ export function ThankYouSection() {
           <div className="edition-banner__copy">
             <p className="edition-banner__eyebrow">
               <span className="edition-banner__sq" aria-hidden="true" />
-              <span>Pengalaman desain alternatif</span>
+              <span>Pendekatan desain alternatif</span>
               <span aria-hidden="true">/</span>
               <span className="edition-banner__num">02</span>
             </p>
             <h2 id="edition-switch-heading" className="edition-banner__title">
-              SATU PROYEK. PERSPEKTIF BERBEDA.
+              SATU PROYEK. DUA PENGALAMAN BERBEDA.
             </h2>
             <p className="edition-banner__desc">
-              Jelajahi Sistem Perpustakaan Kampus melalui pendekatan desain yang berbeda. Nikmati
-              pengalaman visual yang lebih dinamis dengan sentuhan Fluent Design dan material
-              Acrylic.
+              Jelajahi Edisi Modern dengan tampilan berlapis, efek transparan, dan animasi yang
+              dinamis.
+            </p>
+            <p className="edition-banner__badge">
+              FLUENT DESIGN · MATERIAL AKRILIK
             </p>
           </div>
           <div className="edition-banner__action">
